@@ -192,8 +192,8 @@ export function HomePage() {
                   {t('Tema CLOUDX 2026', 'CLOUDX 2026 Theme')}
                 </p>
                 <p className="mt-2 text-sm sm:text-[15px] font-medium text-white leading-relaxed">
-                  “{settings?.theme ||
-                    'Accelerating Digital Infrastructure, Cloud Innovation, and Sustainable Data Center Development in Indonesia'}”
+                  {settings?.theme ||
+                    'Accelerating Digital Infrastructure, Cloud Innovation, and Sustainable Data Center Development in Indonesia'}
                 </p>
                 {capacity && (
                   <div className="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs text-slate-200">
