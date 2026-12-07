@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express, { type Request, type Response, type NextFunction } from 'express';
 import crypto from 'crypto';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import multer from 'multer';
 import {
@@ -23,7 +24,9 @@ const IS_PROD = process.env.NODE_ENV === 'production';
 const SESSION_SECRET =
   process.env.SESSION_SECRET?.trim() || crypto.randomBytes(32).toString('hex');
 
-const UPLOADS_DIR = path.resolve(process.cwd(), 'uploads');
+const UPLOADS_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'cloudx-uploads')
+  : path.resolve(process.cwd(), 'uploads');
 if (!fs.existsSync(UPLOADS_DIR)) {
   fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 }
@@ -166,7 +169,7 @@ const upload = multer({
   },
 });
 
-async function startServer() {
+export async function createApp() {
   const app = express();
   app.use(express.json({ limit: '1mb' }));
 
@@ -940,6 +943,12 @@ async function startServer() {
     }
   });
 
+  return app;
+}
+
+async function startServer() {
+  const app = await createApp();
+
   // ---- Frontend Serving (Vite Dev Middleware or Production Dist) ----
   if (!IS_PROD) {
     const { createServer: createViteServer } = await import('vite');
@@ -976,7 +985,9 @@ async function startServer() {
   });
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start CLOUDX 2026 server:', err);
-  process.exit(1);
-});
+if (!process.env.VERCEL) {
+  startServer().catch((err) => {
+    console.error('Failed to start CLOUDX 2026 server:', err);
+    process.exit(1);
+  });
+}
