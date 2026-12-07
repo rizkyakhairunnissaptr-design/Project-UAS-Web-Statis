@@ -1,0 +1,6 @@
+{
+  "name": "CLOUDX 2026",
+  "description": "CLOUDX 2026 — National Conference & Industry Exhibition: Powering Indonesia's Digital Future. Accelerating Digital Infrastructure, Cloud Innovation, and Sustainable Data Center Development in Indonesia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
