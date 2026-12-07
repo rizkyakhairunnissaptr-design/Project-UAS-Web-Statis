@@ -343,9 +343,9 @@ export function LandingPage({ initialSection }: LandingPageProps) {
                 </p>
                 <dl className="divide-y divide-slate-100 text-sm">
                   <div className="py-2.5 flex justify-between gap-4">
-                    <dt className="text-slate-500">{t('Format', 'Format')}</dt>
+                    <dt className="text-slate-500">{t('Skema', 'Skema')}</dt>
                     <dd className="font-semibold text-sky-700 text-right">
-                      {settings?.event_format || 'Offline'} ({t('Tatap Muka', 'In-Person')})
+                      {settings?.event_format || 'Offline'} ({t('Luring', 'In-Person')})
                     </dd>
                   </div>
                   <div className="py-2.5 flex justify-between gap-4">

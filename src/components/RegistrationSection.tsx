@@ -472,7 +472,6 @@ export function RegistrationSection() {
                         required
                         value={form.full_name}
                         onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-                        placeholder="Contoh: Budi Santoso"
                         className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:border-sky-500"
                       />
                       {fieldErrors.full_name && (
@@ -493,7 +492,6 @@ export function RegistrationSection() {
                         required
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        placeholder="nama@perusahaan.co.id"
                         className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:border-sky-500"
                       />
                       {fieldErrors.email && (
@@ -516,7 +514,6 @@ export function RegistrationSection() {
                         required
                         value={form.whatsapp}
                         onChange={(e) => setForm({ ...form, whatsapp: e.target.value })}
-                        placeholder="+6281234567890"
                         className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 font-mono focus:outline-none focus:border-sky-500"
                       />
                       {fieldErrors.whatsapp && (
@@ -537,7 +534,6 @@ export function RegistrationSection() {
                         required
                         value={form.country}
                         onChange={(e) => setForm({ ...form, country: e.target.value })}
-                        placeholder="Indonesia"
                         className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:border-sky-500"
                       />
                       {fieldErrors.country && (
@@ -560,7 +556,6 @@ export function RegistrationSection() {
                         required
                         value={form.institution}
                         onChange={(e) => setForm({ ...form, institution: e.target.value })}
-                        placeholder="PT Teknologi Nusantara / Universitas Indonesia"
                         className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:border-sky-500"
                       />
                       {fieldErrors.institution && (
@@ -581,7 +576,6 @@ export function RegistrationSection() {
                         required
                         value={form.job_position}
                         onChange={(e) => setForm({ ...form, job_position: e.target.value })}
-                        placeholder="Cloud Architect / Mahasiswa S1 Informatika"
                         className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:border-sky-500"
                       />
                       {fieldErrors.job_position && (
@@ -685,7 +679,6 @@ export function RegistrationSection() {
                         required
                         value={verifyCode}
                         onChange={(e) => setVerifyCode(e.target.value)}
-                        placeholder="CLX26-1001-IDN"
                         className="w-full px-3.5 py-2.5 text-sm font-mono uppercase bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:border-sky-500"
                       />
                     </div>
@@ -702,7 +695,6 @@ export function RegistrationSection() {
                         required
                         value={verifyEmail}
                         onChange={(e) => setVerifyEmail(e.target.value)}
-                        placeholder="nama@perusahaan.co.id"
                         className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:border-sky-500"
                       />
                     </div>
