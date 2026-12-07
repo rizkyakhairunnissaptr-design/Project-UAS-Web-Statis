@@ -188,7 +188,7 @@ export function LandingPage({ initialSection }: LandingPageProps) {
       {/* =================================================================== */}
       <section
         id="beranda"
-        className="relative min-h-screen scroll-mt-20 py-20 lg:py-28 bg-white flex items-center overflow-hidden"
+        className="relative min-h-screen scroll-mt-20 pt-8 pb-16 lg:pt-12 lg:pb-20 bg-white flex items-center overflow-hidden"
       >
         {/* Crisp Architectural Hairline Grid */}
         <div
