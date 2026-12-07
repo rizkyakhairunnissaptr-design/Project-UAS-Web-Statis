@@ -1,6 +1,13 @@
 import { useState } from 'react';
-import { MapPin, Train, Car, Building2 } from 'lucide-react';
+import { Building2, Car, ExternalLink, MapPin, Train } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+
+const JICC_NAME = 'Jakarta International Convention Center (JICC)';
+const JICC_ADDRESS =
+  'Jl. Gatot Subroto, RT.1/RW.3, Gelora, Kecamatan Tanah Abang, Kota Jakarta Pusat, Daerah Khusus Ibukota Jakarta 10270';
+const JICC_MAPS_QUERY = encodeURIComponent(`${JICC_NAME}, ${JICC_ADDRESS}`);
+const JICC_EMBED_URL = `https://maps.google.com/maps?q=${JICC_MAPS_QUERY}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+const JICC_MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${JICC_MAPS_QUERY}`;
 
 export function VenueMap() {
   const { t } = useLanguage();
@@ -14,7 +21,7 @@ export function VenueMap() {
             {t('Peta Lokasi & Denah Venue JICC', 'JICC Location & Venue Floorplan')}
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
-            Jakarta International Convention Center · Jl. Gatot Subroto, Senayan, Jakarta Pusat
+            {JICC_NAME} · {JICC_ADDRESS}
           </p>
         </div>
 
@@ -47,181 +54,29 @@ export function VenueMap() {
       <div className="p-6 bg-slate-50/70">
         {view === 'location' ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div className="lg:col-span-8 bg-white rounded-lg p-3 border border-slate-200 overflow-hidden">
-              <svg
-                viewBox="0 0 760 400"
-                className="w-full h-auto block rounded"
-                role="img"
-                aria-label="Schematic access map of Jakarta International Convention Center Senayan"
-              >
-                <defs>
-                  <pattern id="mapGridLight" width="38" height="38" patternUnits="userSpaceOnUse">
-                    <path
-                      d="M 38 0 L 0 0 0 38"
-                      fill="none"
-                      stroke="#E2E8F0"
-                      strokeWidth="1"
-                    />
-                  </pattern>
-                </defs>
-                <rect width="760" height="400" fill="#F8FAFC" />
-                <rect width="760" height="400" fill="url(#mapGridLight)" />
-
-                {/* Major Arterials */}
-                <path
-                  d="M 0 95 L 760 145"
-                  stroke="#BAE6FD"
-                  strokeWidth="14"
+            <div className="lg:col-span-8 bg-white rounded-lg p-3 border border-slate-200 overflow-hidden flex flex-col gap-2.5">
+              <div className="relative w-full h-[320px] sm:h-[380px] lg:h-full lg:min-h-[380px] rounded overflow-hidden bg-slate-100">
+                <iframe
+                  title={`${JICC_NAME} — Google Maps`}
+                  src={JICC_EMBED_URL}
+                  className="w-full h-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
                 />
-                <path
-                  d="M 0 95 L 760 145"
-                  stroke="#0284C7"
-                  strokeWidth="1.5"
-                  strokeDasharray="6 6"
-                  strokeOpacity="0.6"
-                />
-                <text x="48" y="80" fill="#475569" fontSize="11" fontFamily="DM Sans, sans-serif">
-                  Jl. Jenderal Gatot Subroto (Tol Dalam Kota)
-                </text>
-
-                <path
-                  d="M 590 0 L 535 400"
-                  stroke="#BAE6FD"
-                  strokeWidth="14"
-                />
-                <text
-                  x="602"
-                  y="240"
-                  fill="#475569"
-                  fontSize="11"
-                  fontFamily="DM Sans, sans-serif"
+              </div>
+              <div className="flex items-center justify-between gap-3 px-1 pt-0.5 text-xs text-slate-500">
+                <span className="truncate">{JICC_NAME}</span>
+                <a
+                  href={JICC_MAPS_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-semibold text-sky-600 hover:text-sky-700 shrink-0"
                 >
-                  Jl. Jend. Sudirman
-                </text>
-
-                <path
-                  d="M 180 112 L 155 400"
-                  stroke="#CBD5E1"
-                  strokeWidth="8"
-                />
-                <text x="24" y="290" fill="#64748B" fontSize="11" fontFamily="DM Sans, sans-serif">
-                  Jl. Gerbang Pemuda
-                </text>
-
-                {/* Gelora Bung Karno Complex Zone */}
-                <rect
-                  x="210"
-                  y="145"
-                  width="305"
-                  height="215"
-                  rx="12"
-                  fill="#F0F9FF"
-                  stroke="#BAE6FD"
-                  strokeWidth="1.5"
-                />
-                <text
-                  x="228"
-                  y="344"
-                  fill="#475569"
-                  fontSize="11"
-                  fontFamily="DM Sans, sans-serif"
-                >
-                  Kawasan Gelora Bung Karno (Senayan)
-                </text>
-
-                {/* JICC Building Highlight */}
-                <rect
-                  x="236"
-                  y="168"
-                  width="172"
-                  height="96"
-                  rx="8"
-                  fill="#0284C7"
-                  stroke="#0369A1"
-                  strokeWidth="2"
-                />
-                <text
-                  x="322"
-                  y="209"
-                  textAnchor="middle"
-                  fill="#FFFFFF"
-                  fontSize="14"
-                  fontWeight="700"
-                  fontFamily="Plus Jakarta Sans, sans-serif"
-                >
-                  JICC — CLOUDX 2026
-                </text>
-                <text
-                  x="322"
-                  y="229"
-                  textAnchor="middle"
-                  fill="#E0F2FE"
-                  fontSize="11"
-                  fontFamily="DM Sans, sans-serif"
-                >
-                  Plenary &amp; Exhibition Hall
-                </text>
-
-                {/* Gate 10 Marker */}
-                <circle cx="290" cy="145" r="5" fill="#06B6D4" />
-                <text x="302" y="140" fill="#0F172A" fontSize="10.5" fontWeight="600">
-                  Gate 10 Access
-                </text>
-
-                {/* MRT Istora Mandiri Marker */}
-                <rect
-                  x="558"
-                  y="175"
-                  width="154"
-                  height="42"
-                  rx="6"
-                  fill="#FFFFFF"
-                  stroke="#06B6D4"
-                  strokeWidth="1.5"
-                />
-                <text
-                  x="572"
-                  y="194"
-                  fill="#0891B2"
-                  fontSize="10.5"
-                  fontWeight="700"
-                  fontFamily="Plus Jakarta Sans, sans-serif"
-                >
-                  MRT Istora Mandiri
-                </text>
-                <text x="572" y="209" fill="#475569" fontSize="10">
-                  8 min walk · 650 m
-                </text>
-
-                {/* TransJakarta Marker */}
-                <rect
-                  x="430"
-                  y="62"
-                  width="160"
-                  height="40"
-                  rx="6"
-                  fill="#FFFFFF"
-                  stroke="#38BDF8"
-                  strokeWidth="1.25"
-                />
-                <text x="444" y="80" fill="#0284C7" fontSize="10.5" fontWeight="700">
-                  Halte Semanggi / Senayan
-                </text>
-                <text x="444" y="94" fill="#475569" fontSize="10">
-                  TransJakarta Corridor 1 &amp; 9
-                </text>
-
-                {/* Coordinates stamp */}
-                <text
-                  x="24"
-                  y="382"
-                  fill="#64748B"
-                  fontSize="10.5"
-                  fontFamily="DM Sans, sans-serif"
-                >
-                  6.2146° S, 106.8074° E · Jakarta Pusat
-                </text>
-              </svg>
+                  {t('Buka di Google Maps', 'Open in Google Maps')}
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
             </div>
 
             <div className="lg:col-span-4 flex flex-col justify-between gap-4">
@@ -233,8 +88,7 @@ export function VenueMap() {
                       {t('Alamat Utama', 'Primary Address')}
                     </p>
                     <p className="text-xs text-slate-600 leading-relaxed mt-0.5">
-                      Jakarta International Convention Center (JICC), Jl. Gatot Subroto, Gelora,
-                      Tanah Abang, Jakarta Pusat 10270
+                      {JICC_NAME}, {JICC_ADDRESS}
                     </p>
                   </div>
                 </div>
@@ -291,6 +145,7 @@ export function VenueMap() {
               aria-label="CLOUDX 2026 JICC Plenary Hall and Exhibition Floorplan"
             >
               <rect width="860" height="360" fill="#F8FAFC" />
+
               {/* Main Plenary Auditorium */}
               <rect
                 x="24"
@@ -323,13 +178,7 @@ export function VenueMap() {
               >
                 PLENARY CONFERENCE HALL
               </text>
-              <text
-                x="204"
-                y="160"
-                textAnchor="middle"
-                fill="#475569"
-                fontSize="11.5"
-              >
+              <text x="204" y="160" textAnchor="middle" fill="#475569" fontSize="11.5">
                 500 Delegate Seating · Keynote &amp; Panel Sessions
               </text>
 
@@ -364,13 +213,7 @@ export function VenueMap() {
                 'E01-E04 · Tech Solutions',
               ].map((zone, i) => (
                 <g key={zone} transform={`translate(432, ${72 + i * 30})`}>
-                  <rect
-                    width="384"
-                    height="22"
-                    rx="4"
-                    fill="#FFFFFF"
-                    stroke="#BAE6FD"
-                  />
+                  <rect width="384" height="22" rx="4" fill="#FFFFFF" stroke="#BAE6FD" />
                   <text
                     x="12"
                     y="15"
@@ -394,13 +237,34 @@ export function VenueMap() {
                 stroke="#CBD5E1"
                 strokeWidth="1.5"
               />
-              <text x="155" y="300" textAnchor="middle" fill="#0284C7" fontSize="12.5" fontWeight="700">
+              <text
+                x="155"
+                y="300"
+                textAnchor="middle"
+                fill="#0284C7"
+                fontSize="12.5"
+                fontWeight="700"
+              >
                 REGISTRATION FOYER
               </text>
-              <text x="430" y="300" textAnchor="middle" fill="#0F172A" fontSize="12.5" fontWeight="600">
+              <text
+                x="430"
+                y="300"
+                textAnchor="middle"
+                fill="#0F172A"
+                fontSize="12.5"
+                fontWeight="600"
+              >
                 EXECUTIVE NETWORKING &amp; COFFEE LOUNGE
               </text>
-              <text x="710" y="300" textAnchor="middle" fill="#0891B2" fontSize="12.5" fontWeight="700">
+              <text
+                x="710"
+                y="300"
+                textAnchor="middle"
+                fill="#0891B2"
+                fontSize="12.5"
+                fontWeight="700"
+              >
                 VIP &amp; SPEAKER LOUNGE
               </text>
             </svg>

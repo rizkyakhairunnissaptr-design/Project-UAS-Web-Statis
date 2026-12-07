@@ -5,7 +5,6 @@ import {
   Calendar,
   ChevronRight,
   Clock,
-  Info,
   Mail,
   MapPin,
   Printer,
@@ -188,7 +187,7 @@ export function LandingPage({ initialSection }: LandingPageProps) {
       {/* =================================================================== */}
       <section
         id="beranda"
-        className="relative min-h-screen scroll-mt-20 pt-8 pb-16 lg:pt-12 lg:pb-20 bg-white flex items-center overflow-hidden"
+        className="relative min-h-screen scroll-mt-[72px] pt-5 pb-14 lg:pt-6 lg:pb-16 bg-white flex items-center overflow-hidden"
       >
         {/* Crisp Architectural Hairline Grid */}
         <div
@@ -310,7 +309,7 @@ export function LandingPage({ initialSection }: LandingPageProps) {
       {/* =================================================================== */}
       <section
         id="tentang"
-        className="min-h-screen scroll-mt-20 py-20 lg:py-28 bg-slate-50 border-y border-slate-200"
+        className="min-h-screen scroll-mt-[72px] pt-5 pb-14 lg:pt-6 lg:pb-16 bg-slate-50 border-y border-slate-200"
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -482,7 +481,7 @@ export function LandingPage({ initialSection }: LandingPageProps) {
       {/* =================================================================== */}
       <section
         id="pembicara"
-        className="min-h-screen scroll-mt-20 py-20 lg:py-28 bg-white"
+        className="min-h-screen scroll-mt-[72px] pt-5 pb-14 lg:pt-6 lg:pb-16 bg-white"
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="max-w-3xl">
@@ -604,7 +603,7 @@ export function LandingPage({ initialSection }: LandingPageProps) {
       {/* =================================================================== */}
       <section
         id="agenda"
-        className="min-h-screen scroll-mt-20 py-20 lg:py-28 bg-slate-50 border-y border-slate-200"
+        className="min-h-screen scroll-mt-[72px] pt-5 pb-14 lg:pt-6 lg:pb-16 bg-slate-50 border-y border-slate-200"
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="max-w-3xl">
@@ -783,7 +782,7 @@ export function LandingPage({ initialSection }: LandingPageProps) {
       {/* =================================================================== */}
       <section
         id="pameran"
-        className="min-h-screen scroll-mt-20 py-20 lg:py-28 bg-white"
+        className="min-h-screen scroll-mt-[72px] pt-5 pb-14 lg:pt-6 lg:pb-16 bg-white"
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-3xl">
@@ -958,138 +957,176 @@ export function LandingPage({ initialSection }: LandingPageProps) {
                         alt={sp.name}
                         fallbackTitle={sp.name}
                         variant="logo"
-                        className="w-14 h-14 rounded-lg shrink-0 object-contain"
+                        className="w-14 h-14 rounded-lg object-cover shrink-0 border border-slate-200 bg-white"
                       />
                       <div className="min-w-0">
-                        <p className="font-display text-base font-bold text-slate-900">{sp.name}</p>
-                        <p className="text-xs text-slate-600 mt-1 line-clamp-2">{sp.description}</p>
+                        <h4 className="font-display text-base font-bold text-slate-900 truncate">
+                          {sp.name}
+                        </h4>
+                        <p className="mt-1 text-xs text-slate-600 leading-relaxed line-clamp-2">
+                          {sp.description}
+                        </p>
                       </div>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {supportingSponsors.length > 0 && (
                 <div>
                   <p className="text-xs font-semibold text-slate-500 mb-3">
-                    {t('Sponsor Pendukung', 'Supporting Sponsors')}
+                    {t('Sponsor Pendukung (Supporting Sponsors)', 'Supporting Sponsors')}
                   </p>
-                  <div className="grid grid-cols-1 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {supportingSponsors.map((sp) => (
                       <div
                         key={sp.id}
-                        className="bg-white border border-slate-200 rounded-lg p-4 flex items-center gap-3.5"
+                        className="bg-white border border-slate-200 rounded-xl p-4 flex items-center gap-3.5 hover:border-sky-400 transition-colors"
                       >
                         <SafeImage
                           src={sp.logo_url}
                           alt={sp.name}
                           fallbackTitle={sp.name}
                           variant="logo"
-                          className="w-10 h-10 rounded-md shrink-0 object-contain"
+                          className="w-11 h-11 rounded-lg object-cover shrink-0 border border-slate-200 bg-slate-50"
                         />
                         <div className="min-w-0">
-                          <p className="font-display text-sm font-bold text-slate-900 truncate">{sp.name}</p>
-                          <p className="text-xs text-slate-600 truncate">{sp.description}</p>
+                          <h4 className="font-display text-sm font-bold text-slate-900 truncate">
+                            {sp.name}
+                          </h4>
+                          <p className="mt-0.5 text-xs text-slate-600 line-clamp-2">
+                            {sp.description}
+                          </p>
                         </div>
                       </div>
                     ))}
                   </div>
                 </div>
+              )}
 
+              {mediaPartners.length > 0 && (
                 <div>
-                  <p className="text-xs font-semibold text-slate-500 mb-3">Media Partners</p>
-                  <div className="grid grid-cols-1 gap-3">
+                  <p className="text-xs font-semibold text-slate-500 mb-3">
+                    {t('Mitra Media Resmi (Media Partners)', 'Official Media Partners')}
+                  </p>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
                     {mediaPartners.map((sp) => (
                       <div
                         key={sp.id}
-                        className="bg-white border border-slate-200 rounded-lg p-4 flex items-center gap-3.5"
+                        className="bg-slate-50 border border-slate-200 rounded-lg p-3.5 flex items-center gap-3 hover:border-sky-400 transition-colors"
                       >
                         <SafeImage
                           src={sp.logo_url}
                           alt={sp.name}
                           fallbackTitle={sp.name}
                           variant="logo"
-                          className="w-10 h-10 rounded-md shrink-0 object-contain"
+                          className="w-9 h-9 rounded-md object-cover shrink-0 border border-slate-200 bg-white"
                         />
                         <div className="min-w-0">
-                          <p className="font-display text-sm font-bold text-slate-900 truncate">{sp.name}</p>
-                          <p className="text-xs text-slate-600 truncate">{sp.description}</p>
+                          <p className="font-display text-xs font-bold text-slate-900 truncate">
+                            {sp.name}
+                          </p>
+                          <p className="text-[11px] text-slate-500 truncate">Media Partner</p>
                         </div>
                       </div>
                     ))}
                   </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </div>
       </section>
 
       {/* =================================================================== */}
-      {/* SCREEN 6 — #daftar (INTEGRATED REGISTRATION SECTION)                */}
+      {/* SCREEN 6 — #daftar (INTEGRATED REGISTRATION & DIGITAL PASS)         */}
       {/* =================================================================== */}
       <RegistrationSection />
 
       {/* =================================================================== */}
-      {/* MODALS: Speaker Profile, Agenda Session Detail, News Briefing       */}
+      {/* MODALS — SPEAKER PROFILE, SESSION DETAIL, & BRIEFING ARTICLE        */}
       {/* =================================================================== */}
       {activeSpeaker && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
+          className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setActiveSpeaker(null)}
         >
           <div
-            className="bg-white rounded-xl max-w-2xl w-full overflow-hidden shadow-xl border border-slate-200"
+            className="bg-white border border-slate-200 rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
             onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="speaker-modal-title"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-12">
-              <div className="sm:col-span-5 bg-slate-50 border-r border-slate-200 min-h-[240px]">
-                <SafeImage
-                  src={activeSpeaker.photo_url}
-                  alt={activeSpeaker.full_name}
-                  fallbackTitle={activeSpeaker.full_name}
-                  fallbackSubtitle={activeSpeaker.category}
-                  variant="portrait"
-                  className="w-full h-full object-cover object-top"
-                />
-              </div>
-              <div className="sm:col-span-7 p-6 space-y-4">
-                <div className="flex items-start justify-between gap-3">
-                  <p className="text-xs font-semibold text-cyan-700">
-                    {activeSpeaker.category}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setActiveSpeaker(null)}
-                    className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900"
-                    aria-label="Close speaker profile"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
+            <div className="p-6 border-b border-slate-200 flex items-start justify-between gap-4">
+              <div className="flex items-start gap-4">
+                <div className="w-16 h-16 rounded-lg overflow-hidden border border-slate-200 bg-slate-50 shrink-0">
+                  <SafeImage
+                    src={activeSpeaker.photo_url}
+                    alt={activeSpeaker.full_name}
+                    fallbackTitle={activeSpeaker.full_name}
+                    variant="portrait"
+                    className="w-full h-full object-cover object-top"
+                  />
                 </div>
                 <div>
-                  <h3 className="font-display text-2xl font-bold text-slate-900">
+                  <p className="text-xs font-semibold text-cyan-700">{activeSpeaker.category}</p>
+                  <h3 id="speaker-modal-title" className="font-display text-xl font-bold text-slate-900 mt-0.5">
                     {activeSpeaker.full_name}
                   </h3>
-                  <p className="text-sm font-medium text-slate-700 mt-1">
-                    {activeSpeaker.title}
-                  </p>
+                  <p className="text-sm font-medium text-slate-700">{activeSpeaker.title}</p>
                   <p className="text-xs text-slate-500">{activeSpeaker.organization}</p>
                 </div>
-                <p className="text-sm text-slate-600 leading-relaxed">
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveSpeaker(null)}
+                className="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+                aria-label={t('Tutup detail pembicara', 'Close speaker detail')}
+              >
+                <X className="w-4 h-4" strokeWidth={1.75} />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-5">
+              <div className="bg-sky-50/70 border border-sky-200 rounded-lg p-4">
+                <p className="text-xs font-semibold text-sky-700">
+                  {t('Topik Sesi CLOUDX 2026', 'CLOUDX 2026 Session Topic')}
+                </p>
+                <p className="mt-1 font-display text-base font-bold text-slate-900">
+                  {activeSpeaker.topic}
+                </p>
+              </div>
+
+              <div>
+                <p className="text-xs font-semibold text-slate-500 mb-2">
+                  {t('Biografi Profesional', 'Executive Biography')}
+                </p>
+                <p className="text-sm text-slate-700 leading-relaxed">
                   {lang === 'id' ? activeSpeaker.bio_id : activeSpeaker.bio_en}
                 </p>
-                <div className="pt-3 border-t border-slate-200">
-                  <p className="text-xs font-semibold text-slate-500">
-                    {t('Topik Presentasi', 'Presentation Topic')}
-                  </p>
-                  <p className="text-sm font-bold text-slate-900 mt-0.5">
-                    {activeSpeaker.topic}
-                  </p>
-                </div>
               </div>
+            </div>
+
+            <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-4">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveSpeaker(null);
+                  scrollToSection('daftar');
+                }}
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-sky-600 hover:bg-sky-700 rounded-lg transition-colors"
+              >
+                {t('Daftar Hadir di Sesi Ini', 'Register for This Session')}
+                <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveSpeaker(null)}
+                className="px-4 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:border-sky-400 rounded-lg transition-colors"
+              >
+                {t('Tutup', 'Close')}
+              </button>
             </div>
           </div>
         </div>
@@ -1097,109 +1134,102 @@ export function LandingPage({ initialSection }: LandingPageProps) {
 
       {activeSession && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
-          role="dialog"
-          aria-modal="true"
+          className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setActiveSession(null)}
         >
           <div
-            className="bg-white rounded-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-xl border border-slate-200 my-6"
+            className="bg-white border border-slate-200 rounded-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
             onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="session-modal-title"
           >
-            <div className="bg-slate-50 border-b border-slate-200 px-6 py-5 flex items-start justify-between gap-4">
-              <div className="space-y-1.5">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                  <span className="font-mono font-semibold text-sky-700 tabular-nums">
-                    {activeSession.time_slot} WIB
+            <div className="p-6 border-b border-slate-200 flex items-start justify-between gap-4">
+              <div>
+                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                  <span className="font-mono text-sky-700 tabular-nums inline-flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5" strokeWidth={1.75} />
+                    {activeSession.time_slot}
                   </span>
-                  <span aria-hidden="true">·</span>
-                  <span className="font-semibold text-cyan-700">
-                    {activeSession.category}
-                  </span>
+                  <span className="text-slate-300">·</span>
+                  <span className="text-cyan-700">{activeSession.category}</span>
                   {activeSession.location_room && (
                     <>
-                      <span aria-hidden="true">·</span>
-                      <span>{activeSession.location_room}</span>
+                      <span className="text-slate-300">·</span>
+                      <span className="text-slate-600 inline-flex items-center gap-1">
+                        <MapPin className="w-3.5 h-3.5 text-slate-400" strokeWidth={1.75} />
+                        {activeSession.location_room}
+                      </span>
                     </>
                   )}
                 </div>
-                <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+                <h3 id="session-modal-title" className="mt-2 font-display text-xl sm:text-2xl font-bold text-slate-900">
                   {activeSession.title}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setActiveSession(null)}
-                className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-slate-900 shrink-0"
-                aria-label="Close session detail"
+                className="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+                aria-label={t('Tutup detail sesi', 'Close session detail')}
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" strokeWidth={1.75} />
               </button>
             </div>
 
             <div className="p-6 space-y-6">
               <div>
-                <h4 className="text-xs font-semibold text-sky-700">
+                <p className="text-xs font-semibold text-slate-500 mb-1.5">
                   {t('Ringkasan Sesi', 'Session Overview')}
-                </h4>
-                <p className="mt-2 text-sm sm:text-base text-slate-700 leading-relaxed">
+                </p>
+                <p className="text-sm text-slate-700 leading-relaxed">
                   {lang === 'id' ? activeSession.description_id : activeSession.description_en}
                 </p>
               </div>
 
               {(activeSession.session_detail_id || activeSession.session_detail_en) && (
-                <div className="bg-slate-50 border border-slate-200 rounded-xl p-5">
-                  <h4 className="text-xs font-semibold text-sky-700">
-                    {t('Detail Materi & Pokok Bahasan', 'Detailed Agenda & Key Topics')}
-                  </h4>
-                  <p className="mt-2 text-sm text-slate-700 leading-relaxed whitespace-pre-line">
-                    {lang === 'id'
-                      ? activeSession.session_detail_id || activeSession.session_detail_en
-                      : activeSession.session_detail_en || activeSession.session_detail_id}
+                <div className="bg-sky-50/70 border border-sky-200 rounded-xl p-4">
+                  <p className="text-xs font-semibold text-sky-700 mb-1.5">
+                    {t('Materi & Fokus Pembahasan', 'Technical Focus & Takeaways')}
+                  </p>
+                  <p className="text-sm text-slate-800 leading-relaxed">
+                    {lang === 'id' ? activeSession.session_detail_id : activeSession.session_detail_en}
                   </p>
                 </div>
               )}
 
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <h4 className="text-xs font-semibold text-sky-700">
-                    {t(
-                      `Pengisi Acara (${activeSession.performers?.length || 0})`,
-                      `Session Performers (${activeSession.performers?.length || 0})`
-                    )}
-                  </h4>
-                  <span className="text-xs text-slate-500">
-                    {activeSession.location_room}
-                  </span>
-                </div>
+                <p className="text-xs font-semibold text-slate-500 mb-3 inline-flex items-center gap-1.5">
+                  <Users className="w-3.5 h-3.5 text-cyan-600" strokeWidth={1.75} />
+                  {t('Pengisi Acara & Panelis', 'Performers & Panelists')}
+                </p>
                 <AgendaPerformerList
                   performers={activeSession.performers}
                   fallbackLabel={activeSession.speaker_name || 'CLOUDX Event Committee'}
                   mode="detailed"
                 />
               </div>
+            </div>
 
-              <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-                <a
-                  href="#daftar"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setActiveSession(null);
-                    scrollToSection('daftar');
-                  }}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-sky-600 hover:bg-sky-700 rounded-lg transition-colors"
-                >
-                  {t('Daftar Ikuti Sesi Ini', 'Register to Attend')}
-                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setActiveSession(null)}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg"
-                >
-                  {t('Tutup', 'Close')}
-                </button>
-              </div>
+            <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-4">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveSession(null);
+                  scrollToSection('daftar');
+                }}
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-sky-600 hover:bg-sky-700 rounded-lg transition-colors"
+              >
+                {t('Amankan Kursi Delegasi', 'Reserve Delegate Seat')}
+                <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveSession(null)}
+                className="px-4 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:border-sky-400 rounded-lg transition-colors"
+              >
+                {t('Tutup', 'Close')}
+              </button>
             </div>
           </div>
         </div>
@@ -1207,43 +1237,55 @@ export function LandingPage({ initialSection }: LandingPageProps) {
 
       {activeNews && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
+          className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setActiveNews(null)}
         >
           <div
-            className="bg-white rounded-xl max-w-xl w-full p-6 sm:p-8 shadow-xl border border-slate-200"
+            className="bg-white border border-slate-200 rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
             onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="news-modal-title"
           >
-            <div className="flex items-start justify-between gap-4">
-              <div className="text-xs text-slate-500">
-                <span className="font-semibold text-cyan-700">
-                  {lang === 'id' ? activeNews.category_id : activeNews.category_en}
-                </span>{' '}
-                · <span className="font-mono tabular-nums">{lang === 'id' ? activeNews.date_id : activeNews.date_en}</span>
+            <div className="p-6 border-b border-slate-200 flex items-start justify-between gap-4">
+              <div>
+                <div className="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+                  <span className="font-semibold text-cyan-700">
+                    {lang === 'id' ? activeNews.category_id : activeNews.category_en}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span className="font-mono tabular-nums">
+                    {lang === 'id' ? activeNews.date_id : activeNews.date_en}
+                  </span>
+                </div>
+                <h3 id="news-modal-title" className="mt-2 font-display text-xl font-bold text-slate-900 leading-snug">
+                  {lang === 'id' ? activeNews.title_id : activeNews.title_en}
+                </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setActiveNews(null)}
-                className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900"
-                aria-label="Close briefing"
+                className="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+                aria-label={t('Tutup artikel', 'Close briefing')}
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" strokeWidth={1.75} />
               </button>
             </div>
-            <h3 className="mt-3 font-display text-2xl font-bold text-slate-900 leading-snug">
-              {lang === 'id' ? activeNews.title_id : activeNews.title_en}
-            </h3>
-            <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-              {lang === 'id' ? activeNews.content_id : activeNews.content_en}
-            </p>
-            <div className="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
-              <span className="text-xs text-slate-500">CLOUDX Event Committee</span>
+
+            <div className="p-6 space-y-4">
+              <p className="text-sm font-medium text-slate-800 leading-relaxed bg-slate-50 border border-slate-200 rounded-lg p-4">
+                {lang === 'id' ? activeNews.summary_id : activeNews.summary_en}
+              </p>
+              <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+                {lang === 'id' ? activeNews.content_id : activeNews.content_en}
+              </p>
+            </div>
+
+            <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end">
               <button
                 type="button"
                 onClick={() => setActiveNews(null)}
-                className="px-4 py-2 text-xs font-semibold bg-sky-600 text-white rounded-lg hover:bg-sky-700 transition-colors"
+                className="px-4 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:border-sky-400 rounded-lg transition-colors"
               >
                 {t('Tutup', 'Close')}
               </button>
