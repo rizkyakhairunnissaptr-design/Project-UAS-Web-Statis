@@ -157,7 +157,7 @@ export function VenueMap() {
                   textAnchor="middle"
                   fill="#E0F2FE"
                   fontSize="11"
-                  fontFamily="JetBrains Mono, monospace"
+                  fontFamily="DM Sans, sans-serif"
                 >
                   Plenary &amp; Exhibition Hall
                 </text>
@@ -217,7 +217,7 @@ export function VenueMap() {
                   y="382"
                   fill="#64748B"
                   fontSize="10.5"
-                  fontFamily="JetBrains Mono, monospace"
+                  fontFamily="DM Sans, sans-serif"
                 >
                   6.2146° S, 106.8074° E · Jakarta Pusat
                 </text>
@@ -376,7 +376,7 @@ export function VenueMap() {
                     y="15"
                     fill="#0F172A"
                     fontSize="10.5"
-                    fontFamily="JetBrains Mono, monospace"
+                    fontFamily="DM Sans, sans-serif"
                   >
                     {zone}
                   </text>

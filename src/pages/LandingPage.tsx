@@ -317,9 +317,6 @@ export function LandingPage({ initialSection }: LandingPageProps) {
             {/* Sticky Left Editorial Column (4 cols) */}
             <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
               <div>
-                <p className="font-mono text-xs font-semibold text-cyan-600 tabular-nums">
-                  01 / {t('Tentang CLOUDX', 'About CLOUDX')}
-                </p>
                 <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-[1.12] [text-wrap:balance]">
                   {t(
                     'Membangun Fondasi Infrastruktur Digital ',
@@ -489,9 +486,6 @@ export function LandingPage({ initialSection }: LandingPageProps) {
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="max-w-3xl">
-            <p className="font-mono text-xs font-semibold text-cyan-600 tabular-nums">
-              02 / {t('Pembicara & Panelis', 'Speakers & Panelists')}
-            </p>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-[1.12] [text-wrap:balance]">
               {t('Para Pemimpin & Pakar Industri ', 'Industry Leaders & Specialists in ')}
               <span className="text-sky-600">Cloud &amp; Data Center</span>
@@ -504,19 +498,7 @@ export function LandingPage({ initialSection }: LandingPageProps) {
             </p>
           </div>
 
-          {/* Refined Simulated Speaker Notice Banner */}
-          <div className="bg-sky-50/70 border border-sky-200 text-slate-700 rounded-lg px-4 py-3.5 flex items-start gap-3">
-            <Info className="w-5 h-5 text-sky-600 shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
-            <p className="text-xs sm:text-sm leading-relaxed">
-              <span className="font-semibold text-slate-900">
-                {t('Pemberitahuan Profil Simulasi: ', 'Illustrative Speaker Notice: ')}
-              </span>
-              {t(
-                'Nama, jabatan, dan institusi pembicara di bawah ini merupakan profil simulasi untuk merepresentasikan komposisi pembicara CLOUDX 2026 dan dapat dikelola secara dinamis oleh panitia melalui Admin Dashboard.',
-                'Speaker names, titles, and organizations below are illustrative representations for the CLOUDX 2026 program and can be managed dynamically via the Admin Dashboard.'
-              )}
-            </p>
-          </div>
+
 
           {/* Interactive Category Filter Bar */}
           <div className="flex flex-wrap items-center gap-2">
@@ -626,9 +608,6 @@ export function LandingPage({ initialSection }: LandingPageProps) {
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="max-w-3xl">
-            <p className="font-mono text-xs font-semibold text-cyan-600 tabular-nums">
-              03 / {t('Jadwal Konferensi', 'Conference Schedule')}
-            </p>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-[1.12] [text-wrap:balance]">
               {t('Agenda Lengkap & ', 'Full Conference Program & ')}
               <span className="text-sky-600">{t('Pengisi Acara', 'Performers')}</span>
@@ -808,9 +787,6 @@ export function LandingPage({ initialSection }: LandingPageProps) {
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-3xl">
-            <p className="font-mono text-xs font-semibold text-cyan-600 tabular-nums">
-              04 / {t('Pameran Industri & Mitra', 'Industry Exhibition & Partners')}
-            </p>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-[1.12] [text-wrap:balance]">
               {t('Etalase Infrastruktur & ', 'Digital Infrastructure Showcase & ')}
               <span className="text-sky-600">{t('20 Exhibitor Industri', '20 Industry Exhibitors')}</span>

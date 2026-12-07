@@ -267,9 +267,6 @@ export function RegistrationSection() {
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Section Header */}
         <div className="max-w-3xl">
-          <p className="font-mono text-xs font-semibold text-cyan-600 tabular-nums">
-            05. {t('Registrasi Delegasi Resmi', 'Official Delegate Registration')}
-          </p>
           <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-[1.12] [text-wrap:balance]">
             {t('Amankan Kursi Anda di ', 'Reserve Your Seat at ')}
             <span className="text-sky-600">CLOUDX 2026</span>
