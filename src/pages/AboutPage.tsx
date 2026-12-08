@@ -1,359 +1,304 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Building2, Calendar, Clock, MapPin, Users } from 'lucide-react';
-import { PageBanner } from '../components/PageBanner';
-import { VenueMap } from '../components/VenueMap';
+import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { useEventData } from '../context/EventDataContext';
 import { useLanguage } from '../context/LanguageContext';
+import { PillarIsometricIcon } from '../components/Isometric3DIcons';
+import { VenueMap } from '../components/VenueMap';
+import type { NewsItem } from '../types/cloudx';
 
 export function AboutPage() {
   const { data } = useEventData();
   const { lang, t } = useLanguage();
-  const settings = data?.settings;
+  const [activeNews, setActiveNews] = useState<NewsItem | null>(null);
 
-  const objectives = [
+  const settings = data?.settings;
+  const news = data?.news || [];
+
+  const strategicPillars = [
     {
       num: '01',
-      title: t('Harmonisasi Kebijakan & Investasi', 'Policy & Investment Alignment'),
-      body: t(
-        'Menjembatani dialog strategis antara regulator, pemerintah, dan investor infrastruktur untuk mempercepat pengembangan pusat data nasional berstandar internasional.',
-        'Bridge strategic dialogue between policymakers and capital partners to accelerate international-grade data center development across Indonesia.'
+      variant: 'cloud-ai' as const,
+      title: 'Cloud & AI Infrastructure',
+      desc: t(
+        'Modernisasi sistem enterprise melalui arsitektur hybrid cloud, klaster GPU berdensitas tinggi, dan jaringan interkoneksi berlatensi rendah.',
+        'Enterprise modernization via hybrid cloud architectures, high-density GPU clusters, and ultra-low-latency optical interconnection.'
       ),
     },
     {
       num: '02',
-      title: t('Akselerasi Adopsi Cloud & AI', 'Cloud & AI Adoption Acceleration'),
-      body: t(
-        'Mendorong transformasi arsitektur komputasi awan dan kesiapan klaster AI bagi sektor perbankan, manufaktur, kesehatan, pendidikan, dan layanan publik.',
-        'Advance hybrid cloud architectures and AI compute readiness across financial services, industry, healthcare, higher education, and public agencies.'
+      variant: 'datacenter' as const,
+      title: 'Hyperscale Data Center',
+      desc: t(
+        'Ekspansi kapasitas pusat data Tier-3 dan Tier-4 di koridor Jabodetabek, Batam, serta kota penyangga dengan kesiapan daya dan pendanaan.',
+        'Tier-3 and Tier-4 capacity expansion across Greater Jakarta, Batam, and emerging corridors backed by power and capital readiness.'
       ),
     },
     {
       num: '03',
-      title: t('Standar Keberlanjutan & Efisiensi Energi', 'Sustainability & Energy Efficiency'),
-      body: t(
-        'Memperkenalkan praktik terbaik green data center, optimasi rasio PUE, dan integrasi pasokan energi bersih guna mendukung target dekarbonisasi nasional.',
-        'Promote green data center engineering, PUE optimization, and renewable energy sourcing in alignment with Indonesia’s decarbonization commitments.'
-      ),
-    },
-    {
-      num: '04',
-      title: t('Penguatan Ekosistem & Talenta Digital', 'Ecosystem & Talent Development'),
-      body: t(
-        'Menghubungkan praktisi industri, akademisi, dan mahasiswa untuk memperkuat ketersediaan talenta teknik infrastruktur digital di Indonesia.',
-        'Connect industry leaders, universities, and emerging engineers to strengthen Indonesia’s cloud and critical infrastructure talent pipeline.'
-      ),
-    },
-  ];
-
-  const targetAudience = [
-    {
-      title: t('Pelaku Industri Teknologi', 'Technology Industry Leaders'),
+      variant: 'sustainability' as const,
+      title: 'Digital Policy & Sustainability',
       desc: t(
-        'CTO, VP Engineering, vendor perangkat keras server, sistem pendinginan, serta penyedia solusi integrasi enterprise.',
-        'CTOs, engineering leaders, server hardware OEMs, thermal systems providers, and enterprise systems integrators.'
+        'Tata kelola Zero-Trust, kepatuhan regulasi Perlindungan Data Pribadi, efisiensi PUE melalui liquid cooling, dan integrasi energi terbarukan.',
+        'Zero-Trust governance, Personal Data Protection compliance, liquid-cooling PUE optimization, and renewable power procurement.'
       ),
     },
-    {
-      title: t('Perusahaan Penyedia Layanan Cloud', 'Cloud Service Providers'),
-      desc: t(
-        'Operator public cloud, sovereign cloud, platform Kubernetes terkelola, serta penyedia layanan keamanan cloud.',
-        'Public cloud operators, sovereign cloud platforms, managed Kubernetes providers, and cloud security vendors.'
-      ),
-    },
-    {
-      title: t('Investor & Pelaku Bisnis', 'Investors & Business Executives'),
-      desc: t(
-        'Lembaga investasi infrastruktur, pengembang kawasan industri, serta direksi perusahaan yang memperluas kapasitas digital.',
-        'Infrastructure funds, industrial park developers, and corporate executives expanding digital infrastructure portfolios.'
-      ),
-    },
-    {
-      title: t('Mahasiswa & Akademisi', 'Students & Academics'),
-      desc: t(
-        'Dosen, peneliti sistem terdistribusi dan energi bersih, serta mahasiswa teknik informatika, elektro, dan sistem informasi.',
-        'Faculty, distributed-systems and clean-energy researchers, and computer science and electrical engineering students.'
-      ),
-    },
-    {
-      title: t('Pemerintah & Regulator', 'Government & Regulators'),
-      desc: t(
-        'Pembuat kebijakan infrastruktur telekomunikasi, keamanan siber, perlindungan data pribadi, dan transisi energi.',
-        'Policymakers overseeing telecommunications infrastructure, cybersecurity, personal data protection, and clean energy.'
-      ),
-    },
-    {
-      title: t('Profesional IT & Digital Infrastructure', 'IT & Infrastructure Professionals'),
-      desc: t(
-        'Data center facility manager, network architect, DevOps engineer, serta spesialis kepatuhan dan keamanan informasi.',
-        'Data center facility managers, network architects, DevOps engineers, and information security compliance leads.'
-      ),
-    },
-  ];
-
-  const subthemes = [
-    'Data Center Investment & Development',
-    'Cloud Computing & Digital Transformation',
-    'Artificial Intelligence Infrastructure',
-    'Cybersecurity & Data Protection',
-    'Green Data Center & Sustainable Technology',
-    'Digital Infrastructure Investment Opportunities',
   ];
 
   return (
-    <div className="bg-[#F2F5F9]">
-      <PageBanner
-        kicker={t('Tentang Acara · CLOUDX 2026', 'About the Event · CLOUDX 2026')}
-        title={t(
-          'Membangun Fondasi Infrastruktur Digital Indonesia',
-          'Building the Foundation of Indonesia’s Digital Infrastructure'
-        )}
-        description={
-          settings
-            ? lang === 'id'
-              ? settings.description_id
-              : settings.description_en
-            : ''
-        }
-      />
-
-      {/* Event Background & Strategic Importance */}
-      <section className="py-16 bg-white border-b border-slate-200">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-7 space-y-6">
-            <div>
-              <p className="text-sm font-semibold text-[#075E9E]">
-                {t('Latar Belakang Acara', 'Event Background')}
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-bold text-[#092B55]">
-                {t(
-                  'Mengapa CLOUDX 2026 Penting bagi Industri Nasional',
-                  'Why CLOUDX 2026 Matters to Indonesia’s Industry'
-                )}
-              </h2>
-            </div>
-
-            <div className="space-y-4 text-slate-700 leading-relaxed text-[15px]">
-              <p>
-                {t(
-                  'Pertumbuhan ekonomi digital Indonesia mendorong lonjakan permintaan terhadap kapasitas data center berstandar tinggi, konektivitas lintas wilayah, serta layanan komputasi awan yang aman dan patuh regulasi. Dengan berkembangnya adopsi kecerdasan buatan (AI), layanan finansial digital, dan transformasi pemerintahan elektronik, infrastruktur digital tidak lagi sekadar pendukung—melainkan tulang punggung daya saing nasional.',
-                  'Indonesia’s expanding digital economy is driving unprecedented demand for high-reliability data center capacity, low-latency regional interconnection, and sovereign-ready cloud platforms. As enterprise AI workloads, digital banking, and e-government scale rapidly, digital infrastructure has become the backbone of national economic competitiveness.'
-                )}
-              </p>
-              <p>
-                {t(
-                  'CLOUDX 2026 hadir sebagai konferensi nasional dan pameran industri yang mempertemukan seluruh pemangku kepentingan dalam satu forum terpadu. Selama satu hari penuh di Jakarta International Convention Center (JICC), 500 delegasi dan 20 perusahaan exhibitor akan membedah peluang investasi, standar keamanan siber, kesiapan infrastruktur AI, serta transisi menuju pusat data ramah lingkungan.',
-                  'CLOUDX 2026 convenes the entire value chain in a single national forum. Over one intensive day at the Jakarta International Convention Center (JICC), 500 delegates and 20 industry exhibitors will examine capital deployment, cybersecurity governance, AI-ready facility engineering, and the transition to low-carbon green data centers.'
-                )}
-              </p>
-            </div>
-          </div>
-
-          {/* Fast Facts Panel */}
-          <div className="lg:col-span-5">
-            <div className="bg-[#092B55] text-white rounded-xl p-6 sm:p-8 space-y-5">
-              <p className="text-xs font-semibold text-[#E5B936]">
-                {t('Informasi Penyelenggaraan', 'Official Event Profile')}
-              </p>
-              <dl className="divide-y divide-white/10 text-sm">
-                <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-slate-300">{t('Nama Acara', 'Event Name')}</dt>
-                  <dd className="font-semibold text-white text-right">
-                    {settings?.event_name || 'CLOUDX 2026'}
-                  </dd>
-                </div>
-                <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-slate-300">{t('Kategori', 'Category')}</dt>
-                  <dd className="font-medium text-white text-right">
-                    {settings?.category || 'National Conference & Industry Exhibition'}
-                  </dd>
-                </div>
-                <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-slate-300">{t('Tanggal & Waktu', 'Date & Time')}</dt>
-                  <dd className="font-medium text-white text-right tabular-nums">
-                    {lang === 'id'
-                      ? settings?.event_date_display_id || '19 Desember 2026'
-                      : settings?.event_date_display_en || 'December 19, 2026'}{' '}
-                    · {settings?.event_time || '08.00–17.00 WIB'}
-                  </dd>
-                </div>
-                <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-slate-300">{t('Format', 'Format')}</dt>
-                  <dd className="font-medium text-[#25B5C9] text-right">
-                    {settings?.event_format || 'Offline'} ({t('Tatap Muka', 'In-Person')})
-                  </dd>
-                </div>
-                <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-slate-300">{t('Target Peserta', 'Target Delegates')}</dt>
-                  <dd className="font-mono font-semibold text-white text-right tabular-nums">
-                    {settings?.max_capacity || 500} {t('Orang', 'Participants')}
-                  </dd>
-                </div>
-                <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-slate-300">{t('Target Exhibitor', 'Target Exhibitors')}</dt>
-                  <dd className="font-mono font-semibold text-white text-right tabular-nums">
-                    {settings?.target_exhibitors || 20} {t('Perusahaan', 'Companies')}
-                  </dd>
-                </div>
-                <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-slate-300">{t('Penyelenggara', 'Organizer')}</dt>
-                  <dd className="font-semibold text-[#E5B936] text-right">
-                    {settings?.organizer || 'CLOUDX Event Committee'}
-                  </dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Theme & Subthemes */}
-      <section className="py-16 bg-[#F2F5F9]">
+    <div className="bg-slate-50 text-slate-900">
+      <section className="min-h-screen pt-8 pb-14 lg:pt-10 lg:pb-16">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="bg-gradient-to-r from-[#092B55] via-[#075E9E] to-[#087FAF] text-white rounded-xl p-8 sm:p-10">
-            <p className="text-xs font-semibold text-[#E5B936]">
-              {t('Tema Utama CLOUDX 2026', 'Official Conference Theme')}
-            </p>
-            <h2 className="mt-3 font-display text-2xl sm:text-3xl font-bold leading-snug max-w-4xl">
-              “{settings?.theme ||
-                'Accelerating Digital Infrastructure, Cloud Innovation, and Sustainable Data Center Development in Indonesia'}”
-            </h2>
-            <div className="mt-6 pt-6 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-slate-100">
-              {subthemes.map((sub, idx) => (
-                <div key={sub} className="flex items-start gap-2.5">
-                  <span className="font-mono text-xs text-[#25B5C9] mt-0.5 tabular-nums">
-                    0{idx + 1}.
-                  </span>
-                  <span>{sub}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* Sticky Left Editorial Column (4 cols) */}
+            <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+              <div>
+                <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-[1.12] [text-wrap:balance]">
+                  {t(
+                    'Membangun Fondasi Infrastruktur Digital ',
+                    'Building Indonesia’s Digital Infrastructure '
+                  )}
+                  <span className="text-sky-600">{t('Indonesia', 'Foundation')}</span>
+                </h1>
+              </div>
 
-          {/* Objectives */}
-          <div>
-            <p className="text-sm font-semibold text-[#075E9E]">
-              {t('Tujuan Penyelenggaraan', 'Strategic Objectives')}
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-bold text-[#092B55]">
-              {t('Empat Fokus Hasil Konferensi', 'Four Core Conference Outcomes')}
-            </h2>
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-              {objectives.map((obj) => (
-                <div
-                  key={obj.num}
-                  className="bg-white border border-slate-200 rounded-xl p-6"
-                >
-                  <span className="font-mono text-xs font-semibold text-[#087FAF]">
-                    {obj.num}.
-                  </span>
-                  <h3 className="mt-2 font-display text-lg font-bold text-[#092B55]">
-                    {obj.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">{obj.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+              {/* Official Theme Card */}
+              <div className="bg-sky-50/80 border border-sky-200 rounded-xl p-5">
+                <p className="text-xs font-semibold text-sky-700">
+                  {t('Tema CLOUDX 2026', 'CLOUDX 2026 Theme')}
+                </p>
+                <p className="mt-2 text-sm font-medium text-slate-900 leading-relaxed">
+                  “
+                  {settings?.theme ||
+                    'Accelerating Digital Infrastructure, Cloud Innovation, and Sustainable Data Center Development in Indonesia'}
+                  ”
+                </p>
+              </div>
 
-      {/* Target Audience */}
-      <section className="py-16 bg-white border-y border-slate-200">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-sm font-semibold text-[#075E9E]">
-              {t('Target Peserta', 'Who Should Attend')}
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-bold text-[#092B55]">
-              {t(
-                'Dirancang untuk 6 Segmen Ekosistem Digital',
-                'Curated for 6 Core Digital Ecosystem Segments'
+              {/* Fast Facts Hairline Panel */}
+              <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+                <p className="text-xs font-semibold text-slate-500 mb-2">
+                  {t('Profil Penyelenggaraan', 'Official Event Profile')}
+                </p>
+                <dl className="divide-y divide-slate-100 text-sm">
+                  <div className="py-2.5 flex justify-between gap-4">
+                    <dt className="text-slate-500">{t('Format', 'Format')}</dt>
+                    <dd className="font-semibold text-sky-700 text-right">
+                      {settings?.event_format || 'Offline'} ({t('Tatap Muka', 'In-Person')})
+                    </dd>
+                  </div>
+                  <div className="py-2.5 flex justify-between gap-4">
+                    <dt className="text-slate-500">{t('Tanggal', 'Date')}</dt>
+                    <dd className="font-mono font-semibold text-slate-900 text-right tabular-nums">
+                      {lang === 'id'
+                        ? settings?.event_date_display_id || '19 Desember 2026'
+                        : settings?.event_date_display_en || 'December 19, 2026'}
+                    </dd>
+                  </div>
+                  <div className="py-2.5 flex justify-between gap-4">
+                    <dt className="text-slate-500">{t('Jam', 'Hours')}</dt>
+                    <dd className="font-mono font-semibold text-slate-900 text-right tabular-nums">
+                      {settings?.event_time || '08.00–17.00 WIB'}
+                    </dd>
+                  </div>
+                  <div className="py-2.5 flex justify-between gap-4">
+                    <dt className="text-slate-500">{t('Kapasitas', 'Capacity')}</dt>
+                    <dd className="font-mono font-semibold text-slate-900 text-right tabular-nums">
+                      {settings?.max_capacity || 500} {t('Delegasi', 'Delegates')}
+                    </dd>
+                  </div>
+                  <div className="py-2.5 flex justify-between gap-4">
+                    <dt className="text-slate-500">{t('Pameran', 'Exhibition')}</dt>
+                    <dd className="font-mono font-semibold text-slate-900 text-right tabular-nums">
+                      {settings?.target_exhibitors || 20} {t('Exhibitor', 'Exhibitors')}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            {/* Right 8 Columns: Narrative + 3 Pillar Cards + VenueMap + Briefings */}
+            <div className="lg:col-span-8 space-y-8">
+              <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-4">
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900">
+                  {t(
+                    'Visi Terpadu Pemerintah, Investor, Operator & Praktisi Cloud',
+                    'Uniting Policymakers, Capital, Operators & Cloud Architects'
+                  )}
+                </h2>
+                <p className="text-[15px] text-slate-600 leading-relaxed">
+                  {t(
+                    'Pertumbuhan ekonomi digital Indonesia mendorong lonjakan kebutuhan kapasitas data center berkeandalan tinggi, interkoneksi antarwilayah, serta layanan komputasi awan yang patuh regulasi. Dengan berkembangnya beban kerja AI, perbankan digital, dan layanan publik, infrastruktur cloud kini menjadi penopang utama daya saing nasional.',
+                    'Indonesia’s digital economy is accelerating demand for high-reliability data center capacity, regional fiber interconnection, and sovereign cloud platforms. As enterprise AI, digital finance, and public services scale, cloud infrastructure serves as the cornerstone of national competitiveness.'
+                  )}
+                </p>
+                <p className="text-[15px] text-slate-600 leading-relaxed">
+                  {t(
+                    'Dalam satu hari penuh di Jakarta International Convention Center, CLOUDX 2026 menghubungkan 500 delegasi dari kalangan pemerintah, investor, operator fasilitas, vendor teknologi, akademisi, dan mahasiswa untuk membedah implementasi nyata serta peluang kemitraan strategis.',
+                    'Across one full day at the Jakarta International Convention Center, CLOUDX 2026 convenes 500 delegates across regulators, infrastructure funds, operators, technology vendors, faculty, and students to evaluate concrete architectures and cross-sector partnerships.'
+                  )}
+                </p>
+              </div>
+
+              {/* 3 Strategic Pillar Cards with Interactive 3D Isometric Icons */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {strategicPillars.map((pillar) => (
+                  <article
+                    key={pillar.num}
+                    className="bg-white border border-slate-200 rounded-xl p-6 hover:border-sky-400 hover:-translate-y-0.5 transition-all duration-200 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <PillarIsometricIcon variant={pillar.variant} />
+                      <span className="font-mono text-xs font-semibold text-cyan-600 tabular-nums">
+                        {pillar.num}
+                      </span>
+                    </div>
+                    <h3 className="mt-5 font-display text-lg font-bold text-slate-900 leading-snug">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">{pillar.desc}</p>
+                  </article>
+                ))}
+              </div>
+
+              {/* Interactive Venue Map & Hall Floorplan */}
+              <VenueMap />
+
+              {/* Latest Conference Briefings */}
+              {news.length > 0 && (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h2 className="font-display text-lg font-bold text-slate-900">
+                      {t('Berita & Pembaruan CLOUDX 2026', 'Latest Briefings Ahead of CLOUDX 2026')}
+                    </h2>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    {news.map((item) => (
+                      <article
+                        key={item.id}
+                        className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between hover:border-sky-400 transition-colors shadow-[0_1px_3px_rgba(15,23,42,0.04)]"
+                      >
+                        <div>
+                          <div className="text-xs text-slate-500 flex items-center gap-1.5">
+                            <span className="font-medium text-cyan-700">
+                              {lang === 'id' ? item.category_id : item.category_en}
+                            </span>
+                            <span aria-hidden="true">·</span>
+                            <span className="font-mono tabular-nums">
+                              {lang === 'id' ? item.date_id : item.date_en}
+                            </span>
+                          </div>
+                          <h3 className="mt-2.5 font-display text-base font-bold text-slate-900 leading-snug">
+                            {lang === 'id' ? item.title_id : item.title_en}
+                          </h3>
+                          <p className="mt-2 text-xs text-slate-600 leading-relaxed line-clamp-3">
+                            {lang === 'id' ? item.summary_id : item.summary_en}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setActiveNews(item)}
+                          className="group mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600 hover:text-sky-700 self-start"
+                        >
+                          {t('Baca Selengkapnya', 'Read Briefing')}
+                          <ArrowRight
+                            className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"
+                            strokeWidth={1.75}
+                          />
+                        </button>
+                      </article>
+                    ))}
+                  </div>
+                </div>
               )}
-            </h2>
-          </div>
 
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {targetAudience.map((seg) => (
-              <div
-                key={seg.title}
-                className="bg-[#F2F5F9] border border-slate-200 rounded-xl p-6"
-              >
-                <Users className="w-5 h-5 text-[#075E9E]" aria-hidden="true" />
-                <h3 className="mt-3 font-display text-base font-bold text-[#092B55]">
-                  {seg.title}
+              {/* Page Navigation Bar */}
+              <div className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+                <Link
+                  to="/"
+                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors"
+                >
+                  <ArrowLeft className="w-4 h-4" strokeWidth={1.75} />
+                  {t('Kembali ke Beranda', 'Back to Home')}
+                </Link>
+                <Link
+                  to="/speakers"
+                  className="group inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-sky-600 hover:bg-sky-700 rounded-lg transition-colors whitespace-nowrap self-start sm:self-auto"
+                >
+                  {t('Lanjut ke Pembicara', 'Continue to Speakers')}
+                  <ArrowRight
+                    className="w-4 h-4 transition-transform group-hover:translate-x-1"
+                    strokeWidth={1.75}
+                  />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Briefing Article Modal */}
+      {activeNews && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setActiveNews(null)}
+        >
+          <div
+            className="bg-white border border-slate-200 rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="news-modal-title"
+          >
+            <div className="p-6 border-b border-slate-200 flex items-start justify-between gap-4">
+              <div>
+                <div className="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+                  <span className="font-semibold text-cyan-700">
+                    {lang === 'id' ? activeNews.category_id : activeNews.category_en}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span className="font-mono tabular-nums">
+                    {lang === 'id' ? activeNews.date_id : activeNews.date_en}
+                  </span>
+                </div>
+                <h3
+                  id="news-modal-title"
+                  className="mt-2 font-display text-xl font-bold text-slate-900 leading-snug"
+                >
+                  {lang === 'id' ? activeNews.title_id : activeNews.title_en}
                 </h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{seg.desc}</p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+              <button
+                type="button"
+                onClick={() => setActiveNews(null)}
+                className="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+                aria-label={t('Tutup artikel', 'Close briefing')}
+              >
+                <X className="w-4 h-4" strokeWidth={1.75} />
+              </button>
+            </div>
 
-      {/* Venue Info & Map */}
-      <section className="py-16 bg-[#F2F5F9]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <p className="text-sm font-semibold text-[#075E9E]">
-                {t('Informasi Venue & Penyelenggara', 'Venue & Organizer Information')}
+            <div className="p-6 space-y-4">
+              <p className="text-sm font-medium text-slate-800 leading-relaxed bg-slate-50 border border-slate-200 rounded-lg p-4">
+                {lang === 'id' ? activeNews.summary_id : activeNews.summary_en}
               </p>
-              <h2 className="mt-2 font-display text-3xl font-bold text-[#092B55]">
-                {settings?.venue_name || 'Jakarta International Convention Center (JICC)'}
-              </h2>
+              <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+                {lang === 'id' ? activeNews.content_id : activeNews.content_en}
+              </p>
             </div>
-            <Link
-              to="/register"
-              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-bold text-[#092B55] bg-[#E5B936] hover:bg-[#d7aa27] rounded-md transition-colors whitespace-nowrap self-start md:self-auto"
-            >
-              {t('Daftar Sebagai Peserta', 'Register as Delegate')}
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div className="bg-white border border-slate-200 rounded-lg p-4 flex items-start gap-3">
-              <Building2 className="w-5 h-5 text-[#075E9E] shrink-0 mt-0.5" />
-              <div>
-                <p className="text-xs text-slate-500">{t('Penyelenggara', 'Organizer')}</p>
-                <p className="text-sm font-semibold text-[#092B55]">
-                  {settings?.organizer || 'CLOUDX Event Committee'}
-                </p>
-              </div>
-            </div>
-            <div className="bg-white border border-slate-200 rounded-lg p-4 flex items-start gap-3">
-              <Calendar className="w-5 h-5 text-[#075E9E] shrink-0 mt-0.5" />
-              <div>
-                <p className="text-xs text-slate-500">{t('Tanggal', 'Date')}</p>
-                <p className="text-sm font-semibold text-[#092B55]">
-                  {lang === 'id'
-                    ? settings?.event_date_display_id || '19 Desember 2026'
-                    : settings?.event_date_display_en || 'December 19, 2026'}
-                </p>
-              </div>
-            </div>
-            <div className="bg-white border border-slate-200 rounded-lg p-4 flex items-start gap-3">
-              <Clock className="w-5 h-5 text-[#075E9E] shrink-0 mt-0.5" />
-              <div>
-                <p className="text-xs text-slate-500">{t('Jam Operasional', 'Event Hours')}</p>
-                <p className="text-sm font-semibold text-[#092B55] tabular-nums">
-                  {settings?.event_time || '08.00–17.00 WIB'}
-                </p>
-              </div>
-            </div>
-            <div className="bg-white border border-slate-200 rounded-lg p-4 flex items-start gap-3">
-              <MapPin className="w-5 h-5 text-[#075E9E] shrink-0 mt-0.5" />
-              <div>
-                <p className="text-xs text-slate-500">{t('Kota', 'Location')}</p>
-                <p className="text-sm font-semibold text-[#092B55]">
-                  Senayan, Jakarta Pusat
-                </p>
-              </div>
+            <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setActiveNews(null)}
+                className="px-4 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:border-sky-400 rounded-lg transition-colors"
+              >
+                {t('Tutup', 'Close')}
+              </button>
             </div>
           </div>
-
-          <VenueMap />
         </div>
-      </section>
+      )}
     </div>
   );
 }

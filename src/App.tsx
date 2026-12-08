@@ -5,15 +5,18 @@ import { EventDataProvider } from './context/EventDataContext';
 import { AdminAuthProvider } from './context/AdminAuthContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { LandingPage } from './pages/LandingPage';
+import { HomePage } from './pages/HomePage';
+import { AboutPage } from './pages/AboutPage';
+import { SpeakersPage } from './pages/SpeakersPage';
+import { AgendaPage } from './pages/AgendaPage';
+import { ExhibitionPage } from './pages/ExhibitionPage';
+import { RegistrationPage } from './pages/RegistrationPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    if (pathname === '/' || pathname === '/admin') {
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    }
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [pathname]);
   return null;
 }
@@ -36,11 +39,12 @@ export default function App() {
           <BrowserRouter>
             <ScrollToTop />
             <Routes>
+              {/* 5 Main Public Pages + Registration & Admin */}
               <Route
                 path="/"
                 element={
                   <PublicLayout>
-                    <LandingPage />
+                    <HomePage />
                   </PublicLayout>
                 }
               />
@@ -48,7 +52,7 @@ export default function App() {
                 path="/about"
                 element={
                   <PublicLayout>
-                    <LandingPage initialSection="tentang" />
+                    <AboutPage />
                   </PublicLayout>
                 }
               />
@@ -56,7 +60,7 @@ export default function App() {
                 path="/speakers"
                 element={
                   <PublicLayout>
-                    <LandingPage initialSection="pembicara" />
+                    <SpeakersPage />
                   </PublicLayout>
                 }
               />
@@ -64,7 +68,7 @@ export default function App() {
                 path="/agenda"
                 element={
                   <PublicLayout>
-                    <LandingPage initialSection="agenda" />
+                    <AgendaPage />
                   </PublicLayout>
                 }
               />
@@ -72,7 +76,7 @@ export default function App() {
                 path="/exhibition"
                 element={
                   <PublicLayout>
-                    <LandingPage initialSection="pameran" />
+                    <ExhibitionPage />
                   </PublicLayout>
                 }
               />
@@ -80,7 +84,7 @@ export default function App() {
                 path="/register"
                 element={
                   <PublicLayout>
-                    <LandingPage initialSection="daftar" />
+                    <RegistrationPage />
                   </PublicLayout>
                 }
               />

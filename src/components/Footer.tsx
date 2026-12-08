@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone, Shield } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
-import { scrollToSection, type SectionId } from './Navbar';
 import { useLanguage } from '../context/LanguageContext';
 import { useEventData } from '../context/EventDataContext';
 
@@ -10,13 +9,13 @@ export function Footer() {
   const { data } = useEventData();
   const settings = data?.settings;
 
-  const navLinks: { id: SectionId; label: string; isAccent?: boolean }[] = [
-    { id: 'beranda', label: t('Beranda', 'Home') },
-    { id: 'tentang', label: t('Tentang CLOUDX 2026', 'About CLOUDX 2026') },
-    { id: 'pembicara', label: t('Pembicara & Panelis', 'Speakers & Panelists') },
-    { id: 'agenda', label: t('Agenda Konferensi', 'Conference Agenda') },
-    { id: 'pameran', label: t('Pameran & Sponsor', 'Exhibition & Sponsors') },
-    { id: 'daftar', label: t('Registrasi Peserta', 'Delegate Registration'), isAccent: true },
+  const navLinks = [
+    { to: '/', label: t('Beranda', 'Home') },
+    { to: '/about', label: t('Tentang CLOUDX 2026', 'About CLOUDX 2026') },
+    { to: '/speakers', label: t('Pembicara & Panelis', 'Speakers & Panelists') },
+    { to: '/agenda', label: t('Agenda Konferensi', 'Conference Agenda') },
+    { to: '/exhibition', label: t('Pameran & Sponsor', 'Exhibition & Sponsors') },
+    { to: '/register', label: t('Registrasi Peserta', 'Delegate Registration'), isAccent: true },
   ];
 
   return (
@@ -44,20 +43,16 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Column 2: Smooth-Scroll Navigation */}
+          {/* Column 2: Page Navigation */}
           <div className="lg:col-span-3 space-y-3">
             <h3 className="text-sm font-semibold text-slate-900">
               {t('Navigasi Acara', 'Event Navigation')}
             </h3>
             <ul className="space-y-2.5 text-sm">
               {navLinks.map((item) => (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      scrollToSection(item.id);
-                    }}
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
                     className={`transition-colors ${
                       item.isAccent
                         ? 'font-semibold text-sky-600 hover:text-sky-700'
@@ -65,7 +60,7 @@ export function Footer() {
                     }`}
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
