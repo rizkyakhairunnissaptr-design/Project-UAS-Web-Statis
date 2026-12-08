@@ -15,6 +15,7 @@ import {
 import { useEventData } from '../context/EventDataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { AgendaPerformerList } from '../components/AgendaPerformerList';
+import { ScrollReveal } from '../components/ScrollReveal';
 import type { AgendaItem } from '../types/cloudx';
 
 const PREFERRED_AGENDA_CATEGORIES = [
@@ -173,83 +174,85 @@ export function AgendaPage() {
               )}
             </div>
           ) : (
-            <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
-              <div className="hidden lg:grid grid-cols-12 gap-6 px-6 py-3.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
-                <div className="col-span-2">{t('Waktu & Ruang', 'Time & Room')}</div>
-                <div className="col-span-5">{t('Sesi & Deskripsi', 'Session & Overview')}</div>
-                <div className="col-span-4">{t('Pengisi Acara', 'Performers & Speakers')}</div>
-                <div className="col-span-1 text-right">{t('Detail', 'Detail')}</div>
-              </div>
+            <ScrollReveal>
+              <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+                <div className="hidden lg:grid grid-cols-12 gap-6 px-6 py-3.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+                  <div className="col-span-2">{t('Waktu & Ruang', 'Time & Room')}</div>
+                  <div className="col-span-5">{t('Sesi & Deskripsi', 'Session & Overview')}</div>
+                  <div className="col-span-4">{t('Pengisi Acara', 'Performers & Speakers')}</div>
+                  <div className="col-span-1 text-right">{t('Detail', 'Detail')}</div>
+                </div>
 
-              <div className="divide-y divide-slate-200">
-                {filteredAgendas.map((item) => {
-                  const isHighlight =
-                    item.category === 'Keynote' || item.category === 'Panel Discussion';
-                  return (
-                    <div
-                      key={item.id}
-                      className={`p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start transition-colors ${
-                        isHighlight
-                          ? 'bg-sky-50/35 hover:bg-sky-50/60'
-                          : 'bg-white hover:bg-slate-50/70'
-                      }`}
-                    >
-                      <div className="lg:col-span-2 space-y-1">
-                        <div className="font-mono text-sm font-semibold text-sky-700 tabular-nums">
-                          {item.time_slot}
+                <div className="divide-y divide-slate-200">
+                  {filteredAgendas.map((item) => {
+                    const isHighlight =
+                      item.category === 'Keynote' || item.category === 'Panel Discussion';
+                    return (
+                      <div
+                        key={item.id}
+                        className={`p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start transition-colors ${
+                          isHighlight
+                            ? 'bg-sky-50/35 hover:bg-sky-50/60'
+                            : 'bg-white hover:bg-slate-50/70'
+                        }`}
+                      >
+                        <div className="lg:col-span-2 space-y-1">
+                          <div className="font-mono text-sm font-semibold text-sky-700 tabular-nums">
+                            {item.time_slot}
+                          </div>
+                          <p className="text-xs font-semibold text-cyan-700">{item.category}</p>
+                          {item.location_room && (
+                            <p className="text-xs text-slate-500 inline-flex items-start gap-1 pt-0.5">
+                              <MapPin
+                                className="w-3.5 h-3.5 shrink-0 mt-0.5 text-slate-400"
+                                strokeWidth={1.75}
+                              />
+                              <span>{item.location_room}</span>
+                            </p>
+                          )}
                         </div>
-                        <p className="text-xs font-semibold text-cyan-700">{item.category}</p>
-                        {item.location_room && (
-                          <p className="text-xs text-slate-500 inline-flex items-start gap-1 pt-0.5">
-                            <MapPin
-                              className="w-3.5 h-3.5 shrink-0 mt-0.5 text-slate-400"
+
+                        <div className="lg:col-span-5">
+                          <h2 className="font-display text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                            {item.title}
+                          </h2>
+                          <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                            {lang === 'id' ? item.description_id : item.description_en}
+                          </p>
+                        </div>
+
+                        <div className="lg:col-span-4">
+                          <p className="lg:hidden text-xs font-semibold text-slate-500 mb-2 inline-flex items-center gap-1.5">
+                            <Users className="w-3.5 h-3.5 text-cyan-600" strokeWidth={1.75} />
+                            {t('Pengisi Acara', 'Performers & Speakers')}
+                          </p>
+                          <AgendaPerformerList
+                            performers={item.performers}
+                            fallbackLabel={item.speaker_name || 'CLOUDX Event Committee'}
+                            mode="compact"
+                            maxCompact={3}
+                          />
+                        </div>
+
+                        <div className="no-print lg:col-span-1 flex lg:justify-end">
+                          <button
+                            type="button"
+                            onClick={() => setActiveSession(item)}
+                            className="group inline-flex items-center gap-1 text-xs font-semibold text-sky-600 hover:text-sky-700 transition-colors whitespace-nowrap"
+                          >
+                            {t('Detail', 'Details')}
+                            <ChevronRight
+                              className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
                               strokeWidth={1.75}
                             />
-                            <span>{item.location_room}</span>
-                          </p>
-                        )}
+                          </button>
+                        </div>
                       </div>
-
-                      <div className="lg:col-span-5">
-                        <h2 className="font-display text-base sm:text-lg font-bold text-slate-900 leading-snug">
-                          {item.title}
-                        </h2>
-                        <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
-                          {lang === 'id' ? item.description_id : item.description_en}
-                        </p>
-                      </div>
-
-                      <div className="lg:col-span-4">
-                        <p className="lg:hidden text-xs font-semibold text-slate-500 mb-2 inline-flex items-center gap-1.5">
-                          <Users className="w-3.5 h-3.5 text-cyan-600" strokeWidth={1.75} />
-                          {t('Pengisi Acara', 'Performers & Speakers')}
-                        </p>
-                        <AgendaPerformerList
-                          performers={item.performers}
-                          fallbackLabel={item.speaker_name || 'CLOUDX Event Committee'}
-                          mode="compact"
-                          maxCompact={3}
-                        />
-                      </div>
-
-                      <div className="no-print lg:col-span-1 flex lg:justify-end">
-                        <button
-                          type="button"
-                          onClick={() => setActiveSession(item)}
-                          className="group inline-flex items-center gap-1 text-xs font-semibold text-sky-600 hover:text-sky-700 transition-colors whitespace-nowrap"
-                        >
-                          {t('Detail', 'Details')}
-                          <ChevronRight
-                            className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
-                            strokeWidth={1.75}
-                          />
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
-            </div>
+            </ScrollReveal>
           )}
 
           {/* Page Navigation Bar */}

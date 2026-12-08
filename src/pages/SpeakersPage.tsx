@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { useEventData } from '../context/EventDataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { SafeImage } from '../components/SafeImage';
+import { ScrollReveal } from '../components/ScrollReveal';
 import type { Speaker } from '../types/cloudx';
 
 const SPEAKER_CATEGORIES = [
@@ -85,64 +86,63 @@ export function SpeakersPage() {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredSpeakers.map((speaker) => (
-                <article
-                  key={speaker.id}
-                  className="bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col hover:border-sky-400 hover:-translate-y-0.5 transition-all duration-200 shadow-[0_1px_3px_rgba(15,23,42,0.04)]"
-                >
-                  <div className="aspect-[4/3] bg-slate-50 border-b border-slate-100 overflow-hidden">
-                    <SafeImage
-                      src={speaker.photo_url}
-                      alt={speaker.full_name}
-                      fallbackTitle={speaker.full_name}
-                      fallbackSubtitle={speaker.category}
-                      variant="portrait"
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </div>
-                  <div className="p-6 flex-1 flex flex-col">
-                    <div className="text-xs font-medium text-slate-500 flex flex-wrap items-center gap-1.5">
-                      <span className="text-cyan-700 font-semibold">{speaker.category}</span>
-                      {speaker.is_keynote && (
-                        <>
-                          <span aria-hidden="true">·</span>
-                          <span className="text-sky-700 font-semibold">
-                            {t('Pembicara Utama', 'Keynote')}
-                          </span>
-                        </>
-                      )}
+              {filteredSpeakers.map((speaker, idx) => (
+                <ScrollReveal key={speaker.id} delayMs={(idx % 3) * 60} className="h-full">
+                  <article className="h-full bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col hover:border-sky-400 hover:-translate-y-0.5 transition-all duration-200 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+                    <div className="aspect-[4/3] bg-slate-50 border-b border-slate-100 overflow-hidden">
+                      <SafeImage
+                        src={speaker.photo_url}
+                        alt={speaker.full_name}
+                        fallbackTitle={speaker.full_name}
+                        fallbackSubtitle={speaker.category}
+                        variant="portrait"
+                        className="w-full h-full object-cover object-top"
+                      />
                     </div>
-                    <h2 className="mt-1.5 font-display text-xl font-bold text-slate-900">
-                      {speaker.full_name}
-                    </h2>
-                    <p className="mt-1 text-sm font-medium text-slate-700">{speaker.title}</p>
-                    <p className="text-xs text-slate-500 mt-0.5">{speaker.organization}</p>
-
-                    <p className="mt-4 text-sm text-slate-600 leading-relaxed line-clamp-3">
-                      {lang === 'id' ? speaker.bio_id : speaker.bio_en}
-                    </p>
-
-                    <div className="mt-auto pt-4 mt-5 border-t border-slate-100 space-y-3">
-                      <div>
-                        <span className="text-xs font-medium text-slate-500 block">
-                          {t('Topik Sesi', 'Session Topic')}
-                        </span>
-                        <span className="text-sm font-semibold text-slate-900">{speaker.topic}</span>
+                    <div className="p-6 flex-1 flex flex-col">
+                      <div className="text-xs font-medium text-slate-500 flex flex-wrap items-center gap-1.5">
+                        <span className="text-cyan-700 font-semibold">{speaker.category}</span>
+                        {speaker.is_keynote && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="text-sky-700 font-semibold">
+                              {t('Pembicara Utama', 'Keynote')}
+                            </span>
+                          </>
+                        )}
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => setActiveSpeaker(speaker)}
-                        className="group inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600 hover:text-sky-700"
-                      >
-                        {t('Lihat Profil Lengkap', 'View Full Profile')}
-                        <ArrowRight
-                          className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"
-                          strokeWidth={1.75}
-                        />
-                      </button>
+                      <h2 className="mt-1.5 font-display text-xl font-bold text-slate-900">
+                        {speaker.full_name}
+                      </h2>
+                      <p className="mt-1 text-sm font-medium text-slate-700">{speaker.title}</p>
+                      <p className="text-xs text-slate-500 mt-0.5">{speaker.organization}</p>
+
+                      <p className="mt-4 text-sm text-slate-600 leading-relaxed line-clamp-3">
+                        {lang === 'id' ? speaker.bio_id : speaker.bio_en}
+                      </p>
+
+                      <div className="mt-auto pt-4 mt-5 border-t border-slate-100 space-y-3">
+                        <div>
+                          <span className="text-xs font-medium text-slate-500 block">
+                            {t('Topik Sesi', 'Session Topic')}
+                          </span>
+                          <span className="text-sm font-semibold text-slate-900">{speaker.topic}</span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setActiveSpeaker(speaker)}
+                          className="group inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600 hover:text-sky-700"
+                        >
+                          {t('Lihat Profil Lengkap', 'View Full Profile')}
+                          <ArrowRight
+                            className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"
+                            strokeWidth={1.75}
+                          />
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                </article>
+                  </article>
+                </ScrollReveal>
               ))}
             </div>
           )}

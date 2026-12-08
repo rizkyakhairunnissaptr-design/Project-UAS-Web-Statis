@@ -15,6 +15,7 @@ export function Footer() {
     { to: '/speakers', label: t('Pembicara & Panelis', 'Speakers & Panelists') },
     { to: '/agenda', label: t('Agenda Konferensi', 'Conference Agenda') },
     { to: '/exhibition', label: t('Pameran & Sponsor', 'Exhibition & Sponsors') },
+    { to: '/faq', label: t('Pertanyaan Umum (FAQ)', 'Frequently Asked Questions') },
     { to: '/register', label: t('Registrasi Peserta', 'Delegate Registration'), isAccent: true },
   ];
 

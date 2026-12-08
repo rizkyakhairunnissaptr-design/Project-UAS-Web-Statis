@@ -5,6 +5,7 @@ import { useEventData } from '../context/EventDataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { PillarIsometricIcon } from '../components/Isometric3DIcons';
 import { VenueMap } from '../components/VenueMap';
+import { ScrollReveal } from '../components/ScrollReveal';
 import type { NewsItem } from '../types/cloudx';
 
 export function AboutPage() {
@@ -142,74 +143,77 @@ export function AboutPage() {
 
               {/* 3 Strategic Pillar Cards with Interactive 3D Isometric Icons */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {strategicPillars.map((pillar) => (
-                  <article
-                    key={pillar.num}
-                    className="bg-white border border-slate-200 rounded-xl p-6 hover:border-sky-400 hover:-translate-y-0.5 transition-all duration-200 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col"
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <PillarIsometricIcon variant={pillar.variant} />
-                      <span className="font-mono text-xs font-semibold text-cyan-600 tabular-nums">
-                        {pillar.num}
-                      </span>
-                    </div>
-                    <h3 className="mt-5 font-display text-lg font-bold text-slate-900 leading-snug">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">{pillar.desc}</p>
-                  </article>
+                {strategicPillars.map((pillar, idx) => (
+                  <ScrollReveal key={pillar.num} delayMs={idx * 70} className="h-full">
+                    <article className="h-full bg-white border border-slate-200 rounded-xl p-6 hover:border-sky-400 hover:-translate-y-0.5 transition-all duration-200 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col">
+                      <div className="flex items-start justify-between gap-3">
+                        <PillarIsometricIcon variant={pillar.variant} />
+                        <span className="font-mono text-xs font-semibold text-cyan-600 tabular-nums">
+                          {pillar.num}
+                        </span>
+                      </div>
+                      <h3 className="mt-5 font-display text-lg font-bold text-slate-900 leading-snug">
+                        {pillar.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">{pillar.desc}</p>
+                    </article>
+                  </ScrollReveal>
                 ))}
               </div>
 
               {/* Interactive Venue Map & Hall Floorplan */}
-              <VenueMap />
+              <ScrollReveal>
+                <VenueMap />
+              </ScrollReveal>
 
               {/* Latest Conference Briefings */}
               {news.length > 0 && (
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <h2 className="font-display text-lg font-bold text-slate-900">
-                      {t('Berita & Pembaruan CLOUDX 2026', 'Latest Briefings Ahead of CLOUDX 2026')}
-                    </h2>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    {news.map((item) => (
-                      <article
-                        key={item.id}
-                        className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between hover:border-sky-400 transition-colors shadow-[0_1px_3px_rgba(15,23,42,0.04)]"
-                      >
-                        <div>
-                          <div className="text-xs text-slate-500 flex items-center gap-1.5">
-                            <span className="font-medium text-cyan-700">
-                              {lang === 'id' ? item.category_id : item.category_en}
-                            </span>
-                            <span aria-hidden="true">·</span>
-                            <span className="font-mono tabular-nums">
-                              {lang === 'id' ? item.date_id : item.date_en}
-                            </span>
-                          </div>
-                          <h3 className="mt-2.5 font-display text-base font-bold text-slate-900 leading-snug">
-                            {lang === 'id' ? item.title_id : item.title_en}
-                          </h3>
-                          <p className="mt-2 text-xs text-slate-600 leading-relaxed line-clamp-3">
-                            {lang === 'id' ? item.summary_id : item.summary_en}
-                          </p>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => setActiveNews(item)}
-                          className="group mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600 hover:text-sky-700 self-start"
+                <ScrollReveal>
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <h2 className="font-display text-lg font-bold text-slate-900">
+                        {t('Berita & Pembaruan CLOUDX 2026', 'Latest Briefings Ahead of CLOUDX 2026')}
+                      </h2>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      {news.map((item) => (
+                        <article
+                          key={item.id}
+                          className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between hover:border-sky-400 transition-colors shadow-[0_1px_3px_rgba(15,23,42,0.04)]"
                         >
-                          {t('Baca Selengkapnya', 'Read Briefing')}
-                          <ArrowRight
-                            className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"
-                            strokeWidth={1.75}
-                          />
-                        </button>
-                      </article>
-                    ))}
+                          <div>
+                            <div className="text-xs text-slate-500 flex items-center gap-1.5">
+                              <span className="font-medium text-cyan-700">
+                                {lang === 'id' ? item.category_id : item.category_en}
+                              </span>
+                              <span aria-hidden="true">·</span>
+                              <span className="font-mono tabular-nums">
+                                {lang === 'id' ? item.date_id : item.date_en}
+                              </span>
+                            </div>
+                            <h3 className="mt-2.5 font-display text-base font-bold text-slate-900 leading-snug">
+                              {lang === 'id' ? item.title_id : item.title_en}
+                            </h3>
+                            <p className="mt-2 text-xs text-slate-600 leading-relaxed line-clamp-3">
+                              {lang === 'id' ? item.summary_id : item.summary_en}
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setActiveNews(item)}
+                            className="group mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600 hover:text-sky-700 self-start"
+                          >
+                            {t('Baca Selengkapnya', 'Read Briefing')}
+                            <ArrowRight
+                              className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"
+                              strokeWidth={1.75}
+                            />
+                          </button>
+                        </article>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                </ScrollReveal>
               )}
 
               {/* Page Navigation Bar */}

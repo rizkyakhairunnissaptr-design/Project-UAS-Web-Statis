@@ -66,48 +66,64 @@ export function HeroNodeSculpture3D() {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let renderer: THREE.WebGLRenderer;
-    const isSoftwareGl = detectSoftwareWebGL();
+    let disposed = false;
+    let renderer: THREE.WebGLRenderer | null = null;
+    let envTarget: THREE.WebGLRenderTarget | null = null;
+    let resizeObserver: ResizeObserver | null = null;
+    let frameId = 0;
+    let initTimer = 0;
+    let cleanupHandlers: (() => void) | null = null;
 
-    try {
-      renderer = new THREE.WebGLRenderer({
-        alpha: true,
-        antialias: !isSoftwareGl,
-        powerPreference: 'high-performance',
-      });
-    } catch {
-      setWebglUnavailable(true);
-      return;
-    }
+    const initScene = () => {
+      if (disposed) return;
 
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setClearColor(0x000000, 0);
+      const isMobileViewport = typeof window !== 'undefined' && window.innerWidth < 768;
+      const isSoftwareGl = isMobileViewport ? false : detectSoftwareWebGL();
+      const useLightweightGlass = isSoftwareGl || isMobileViewport;
 
-    const canvas = renderer.domElement;
-    canvas.style.width = '100%';
-    canvas.style.height = '100%';
-    canvas.style.display = 'block';
-    mount.appendChild(canvas);
+      try {
+        renderer = new THREE.WebGLRenderer({
+          alpha: true,
+          antialias: !isSoftwareGl,
+          powerPreference: isMobileViewport ? 'default' : 'high-performance',
+        });
+      } catch {
+        setWebglUnavailable(true);
+        return;
+      }
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
-    camera.position.set(4.1, 3.1, 4.7);
-    camera.lookAt(0, 0.05, 0);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.08;
+      renderer.setPixelRatio(
+        isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, isMobileViewport ? 1.5 : 2)
+      );
+      renderer.setClearColor(0x000000, 0);
 
-    // Procedural studio reflections for physical glass & aluminum surfaces
-    const pmremGenerator = new THREE.PMREMGenerator(renderer);
-    const roomEnv = new RoomEnvironment();
-    const envTarget = pmremGenerator.fromScene(roomEnv, 0.04);
-    scene.environment = envTarget.texture;
-    roomEnv.dispose();
-    pmremGenerator.dispose();
+      const canvas = renderer.domElement;
+      canvas.style.width = '100%';
+      canvas.style.height = '100%';
+      canvas.style.display = 'block';
+      mount.appendChild(canvas);
 
-    // 3-Point studio lighting rig
-    const hemiLight = new THREE.HemisphereLight(0xf0f9ff, 0xcbd5e1, 0.9);
-    scene.add(hemiLight);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+      camera.position.set(4.1, 3.1, 4.7);
+      camera.lookAt(0, 0.05, 0);
+
+      // Procedural studio reflections on desktop only (avoid mobile main-thread PMREM stall)
+      if (!isMobileViewport && !isSoftwareGl) {
+        const pmremGenerator = new THREE.PMREMGenerator(renderer);
+        const roomEnv = new RoomEnvironment();
+        envTarget = pmremGenerator.fromScene(roomEnv, 0.04);
+        scene.environment = envTarget.texture;
+        roomEnv.dispose();
+        pmremGenerator.dispose();
+      }
+
+      // 3-Point studio lighting rig
+      const hemiLight = new THREE.HemisphereLight(0xf0f9ff, 0xcbd5e1, isMobileViewport ? 1.15 : 0.9);
+      scene.add(hemiLight);
 
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
     keyLight.position.set(5, 7, 4);
@@ -152,8 +168,8 @@ export function HeroNodeSculpture3D() {
       metalness: 0.05,
       roughness: 0.12,
       transparent: true,
-      opacity: isSoftwareGl ? 0.78 : 0.88,
-      transmission: isSoftwareGl ? 0 : 0.45,
+      opacity: useLightweightGlass ? 0.78 : 0.88,
+      transmission: useLightweightGlass ? 0 : 0.45,
       thickness: 0.4,
       ior: 1.48,
       clearcoat: 0.9,
@@ -315,14 +331,14 @@ export function HeroNodeSculpture3D() {
     const handleResize = () => {
       const width = mount.clientWidth;
       const height = mount.clientHeight;
-      if (width <= 0 || height <= 0) return;
+      if (!renderer || width <= 0 || height <= 0) return;
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height, false);
     };
     handleResize();
 
-    const resizeObserver = new ResizeObserver(() => {
+    resizeObserver = new ResizeObserver(() => {
       handleResize();
     });
     resizeObserver.observe(mount);
@@ -357,15 +373,14 @@ export function HeroNodeSculpture3D() {
     canvas.addEventListener('webglcontextlost', handleContextLost);
     canvas.addEventListener('webglcontextrestored', handleContextRestored);
 
-    if (!isSoftwareGl) {
+    if (!isSoftwareGl && !isMobileViewport) {
       renderer.compile(scene, camera);
     }
 
     const clock = new THREE.Clock();
-    let frameId = 0;
-    let disposed = false;
 
     const afterDraw = (cb: () => void) => {
+      if (!renderer) return;
       const gl = renderer.getContext() as WebGL2RenderingContext | null;
       if (!gl || typeof gl.fenceSync !== 'function') {
         frameId = window.setTimeout(cb, 80);
@@ -387,7 +402,7 @@ export function HeroNodeSculpture3D() {
     };
 
     const renderFrame = () => {
-      if (disposed) return;
+      if (disposed || !renderer) return;
       if (!contextLost) {
         const dt = Math.min(clock.getDelta(), 0.05);
         const elapsed = clock.getElapsedTime();
@@ -440,11 +455,7 @@ export function HeroNodeSculpture3D() {
       frameId = requestAnimationFrame(renderFrame);
     }
 
-    return () => {
-      disposed = true;
-      cancelAnimationFrame(frameId);
-      clearTimeout(frameId);
-      resizeObserver.disconnect();
+    cleanupHandlers = () => {
       container.removeEventListener('pointermove', handlePointerMove);
       container.removeEventListener('pointerleave', handlePointerLeave);
       canvas.removeEventListener('webglcontextlost', handleContextLost);
@@ -453,11 +464,23 @@ export function HeroNodeSculpture3D() {
       disposableGeometries.forEach((g) => g.dispose());
       disposableMaterials.forEach((m) => m.dispose());
       shadowTex.dispose();
-      envTarget.dispose();
-      renderer.dispose();
+      envTarget?.dispose();
+      renderer?.dispose();
       if (canvas.parentNode === mount) {
         mount.removeChild(canvas);
       }
+    };
+    };
+
+    initTimer = window.setTimeout(initScene, 80);
+
+    return () => {
+      disposed = true;
+      window.clearTimeout(initTimer);
+      cancelAnimationFrame(frameId);
+      clearTimeout(frameId);
+      resizeObserver?.disconnect();
+      cleanupHandlers?.();
     };
   }, []);
 

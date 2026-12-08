@@ -1,32 +1,40 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
 import { EventDataProvider } from './context/EventDataContext';
 import { AdminAuthProvider } from './context/AdminAuthContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { SpeakersPage } from './pages/SpeakersPage';
 import { AgendaPage } from './pages/AgendaPage';
 import { ExhibitionPage } from './pages/ExhibitionPage';
+import { FaqPage } from './pages/FaqPage';
 import { RegistrationPage } from './pages/RegistrationPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
   }, [pathname]);
   return null;
 }
 
 function PublicLayout({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation();
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900">
       <Navbar />
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 overflow-x-clip">
+        <div key={pathname} className="animate-page-enter">
+          {children}
+        </div>
+      </main>
       <Footer />
+      <ScrollToTopButton />
     </div>
   );
 }
@@ -77,6 +85,14 @@ export default function App() {
                 element={
                   <PublicLayout>
                     <ExhibitionPage />
+                  </PublicLayout>
+                }
+              />
+              <Route
+                path="/faq"
+                element={
+                  <PublicLayout>
+                    <FaqPage />
                   </PublicLayout>
                 }
               />

@@ -19,12 +19,20 @@ export function RegistrationPage() {
               <ArrowLeft className="w-4 h-4" strokeWidth={1.75} />
               {t('Kembali ke Pameran & Sponsor', 'Back to Exhibition & Sponsors')}
             </Link>
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-sky-600 hover:text-sky-700 transition-colors"
-            >
-              {t('Kembali ke Beranda', 'Back to Home')}
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                to="/faq"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-600 hover:text-sky-600 transition-colors"
+              >
+                {t('Pertanyaan Umum (FAQ)', 'Frequently Asked Questions')}
+              </Link>
+              <Link
+                to="/"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-sky-600 hover:text-sky-700 transition-colors"
+              >
+                {t('Kembali ke Beranda', 'Back to Home')}
+              </Link>
+            </div>
           </div>
         </div>
       </div>

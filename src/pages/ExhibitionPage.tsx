@@ -5,6 +5,7 @@ import { useEventData } from '../context/EventDataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { ExhibitionEcosystem3D } from '../components/Isometric3DIcons';
 import { SafeImage } from '../components/SafeImage';
+import { ScrollReveal } from '../components/ScrollReveal';
 
 const EXHIBITOR_CATEGORIES = [
   'All',
@@ -146,37 +147,37 @@ export function ExhibitionPage() {
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {filteredExhibitors.map((ex) => (
-                  <article
-                    key={ex.id}
-                    className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between hover:border-sky-400 hover:-translate-y-0.5 transition-all duration-200 shadow-[0_1px_3px_rgba(15,23,42,0.04)]"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
-                        <span className="font-mono text-xs font-semibold text-sky-700 tabular-nums">
-                          Booth {ex.booth_number}
-                        </span>
-                        <span className="text-[11px] font-medium text-slate-500 truncate">
-                          {ex.category}
-                        </span>
+                {filteredExhibitors.map((ex, idx) => (
+                  <ScrollReveal key={ex.id} delayMs={(idx % 4) * 45} className="h-full">
+                    <article className="h-full bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between hover:border-sky-400 hover:-translate-y-0.5 transition-all duration-200 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+                      <div>
+                        <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                          <span className="font-mono text-xs font-semibold text-sky-700 tabular-nums">
+                            Booth {ex.booth_number}
+                          </span>
+                          <span className="text-[11px] font-medium text-slate-500 truncate">
+                            {ex.category}
+                          </span>
+                        </div>
+                        <h3 className="mt-3 font-display text-base font-bold text-slate-900 leading-snug">
+                          {ex.company_name}
+                        </h3>
+                        <p className="mt-2 text-xs text-slate-600 leading-relaxed">{ex.description}</p>
                       </div>
-                      <h3 className="mt-3 font-display text-base font-bold text-slate-900 leading-snug">
-                        {ex.company_name}
-                      </h3>
-                      <p className="mt-2 text-xs text-slate-600 leading-relaxed">{ex.description}</p>
-                    </div>
-                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-[11px] font-medium text-cyan-700">
-                      <Building2 className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                      Exhibition Hall · JICC
-                    </div>
-                  </article>
+                      <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-[11px] font-medium text-cyan-700">
+                        <Building2 className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                        Exhibition Hall · JICC
+                      </div>
+                    </article>
+                  </ScrollReveal>
                 ))}
               </div>
             )}
           </div>
 
           {/* Partner & Sponsor Showcase */}
-          <div className="pt-8 border-t border-slate-200 space-y-8">
+          <ScrollReveal>
+            <div className="pt-8 border-t border-slate-200 space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <h2 className="font-display text-2xl font-bold text-slate-900">
@@ -293,7 +294,8 @@ export function ExhibitionPage() {
                 </div>
               )}
             </div>
-          </div>
+            </div>
+          </ScrollReveal>
 
           {/* Page Navigation Bar */}
           <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

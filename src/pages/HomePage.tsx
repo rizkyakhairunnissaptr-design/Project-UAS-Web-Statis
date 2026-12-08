@@ -12,6 +12,7 @@ import { useEventData } from '../context/EventDataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { CountdownTimer } from '../components/CountdownTimer';
 import { HeroNodeSculpture3D } from '../components/HeroNodeSculpture3D';
+import { ScrollReveal } from '../components/ScrollReveal';
 
 export function HomePage() {
   const { data } = useEventData();
@@ -202,58 +203,61 @@ export function HomePage() {
       {/* =================================================================== */}
       <section className="py-14 lg:py-16 bg-slate-50 border-t border-slate-200">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-                {t('Eksplorasi Program ', 'Explore the Complete ')}
-                <span className="text-sky-600">CLOUDX 2026</span>
-              </h2>
-              <p className="mt-1.5 text-sm sm:text-base text-slate-600">
-                {t(
-                  'Akses detail visi konferensi, jajaran pembicara, jadwal sesi, hingga direktori pameran.',
-                  'Navigate directly to conference overview, featured speakers, full agenda, and exhibition.'
-                )}
-              </p>
+          <ScrollReveal>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+                  {t('Eksplorasi Program ', 'Explore the Complete ')}
+                  <span className="text-sky-600">CLOUDX 2026</span>
+                </h2>
+                <p className="mt-1.5 text-sm sm:text-base text-slate-600">
+                  {t(
+                    'Akses detail visi konferensi, jajaran pembicara, jadwal sesi, hingga direktori pameran.',
+                    'Navigate directly to conference overview, featured speakers, full agenda, and exhibition.'
+                  )}
+                </p>
+              </div>
+              <Link
+                to="/register"
+                className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-sky-600 hover:text-sky-700 whitespace-nowrap"
+              >
+                {t('Buka Formulir Registrasi', 'Open Delegate Registration')}
+                <ArrowRight
+                  className="w-4 h-4 transition-transform group-hover:translate-x-1"
+                  strokeWidth={1.75}
+                />
+              </Link>
             </div>
-            <Link
-              to="/register"
-              className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-sky-600 hover:text-sky-700 whitespace-nowrap"
-            >
-              {t('Buka Formulir Registrasi', 'Open Delegate Registration')}
-              <ArrowRight
-                className="w-4 h-4 transition-transform group-hover:translate-x-1"
-                strokeWidth={1.75}
-              />
-            </Link>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {quickHighlights.map((item) => {
+            {quickHighlights.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className="group bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between hover:border-sky-400 hover:-translate-y-0.5 transition-all duration-200 shadow-[0_1px_3px_rgba(15,23,42,0.04)]"
-                >
-                  <div>
-                    <div className="w-10 h-10 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600">
-                      <Icon className="w-5 h-5" strokeWidth={1.75} />
+                <ScrollReveal key={item.to} delayMs={idx * 65} className="h-full">
+                  <Link
+                    to={item.to}
+                    className="group h-full bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between hover:border-sky-400 hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-200 shadow-[0_1px_3px_rgba(15,23,42,0.04)]"
+                  >
+                    <div>
+                      <div className="w-10 h-10 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600">
+                        <Icon className="w-5 h-5" strokeWidth={1.75} />
+                      </div>
+                      <p className="mt-4 text-xs font-semibold text-cyan-700">{item.label}</p>
+                      <h3 className="mt-1 font-display text-base font-bold text-slate-900 leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-xs text-slate-600 leading-relaxed">{item.desc}</p>
                     </div>
-                    <p className="mt-4 text-xs font-semibold text-cyan-700">{item.label}</p>
-                    <h3 className="mt-1 font-display text-base font-bold text-slate-900 leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-xs text-slate-600 leading-relaxed">{item.desc}</p>
-                  </div>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600 group-hover:text-sky-700">
-                    {t('Buka Halaman', 'Open Page')}
-                    <ArrowRight
-                      className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"
-                      strokeWidth={1.75}
-                    />
-                  </span>
-                </Link>
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600 group-hover:text-sky-700">
+                      {t('Buka Halaman', 'Open Page')}
+                      <ArrowRight
+                        className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"
+                        strokeWidth={1.75}
+                      />
+                    </span>
+                  </Link>
+                </ScrollReveal>
               );
             })}
           </div>
