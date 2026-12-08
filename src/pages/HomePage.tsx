@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -7,16 +8,19 @@ import {
   Layers,
   MapPin,
   Mic2,
+  Pause,
+  Play,
 } from 'lucide-react';
 import { useEventData } from '../context/EventDataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { CountdownTimer } from '../components/CountdownTimer';
-import { HeroNodeSculpture3D } from '../components/HeroNodeSculpture3D';
+import { HeroCloudBackdrop3D } from '../components/HeroCloudBackdrop3D';
 import { ScrollReveal } from '../components/ScrollReveal';
 
 export function HomePage() {
   const { data } = useEventData();
   const { lang, t } = useLanguage();
+  const [scenePaused, setScenePaused] = useState(false);
 
   const settings = data?.settings;
   const capacity = data?.capacity;
@@ -85,23 +89,33 @@ export function HomePage() {
   return (
     <div className="bg-white text-slate-900">
       {/* =================================================================== */}
-      {/* HERO SECTION                                                        */}
+      {/* HERO SECTION WITH FULL-BLEED 3D CLOUD INFRASTRUCTURE ANIMATION      */}
       {/* =================================================================== */}
       <section
         id="beranda"
-        className="relative min-h-[calc(100vh-72px)] pt-6 pb-14 lg:pt-8 lg:pb-16 bg-white flex items-center overflow-hidden"
+        className="relative min-h-[calc(100vh-72px)] pt-8 pb-14 lg:pt-10 lg:pb-16 bg-slate-50 flex items-center overflow-hidden"
       >
+        {/* Subtle architectural grid under 3D WebGL backdrop */}
         <div
-          className="absolute inset-0 bg-arch-grid opacity-60 pointer-events-none"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white to-transparent pointer-events-none"
+          className="absolute inset-0 bg-arch-grid opacity-55 pointer-events-none"
           aria-hidden="true"
         />
 
-        <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        {/* Full-hero-width animated 3D WebGL cloud & fiber infrastructure scene */}
+        <HeroCloudBackdrop3D paused={scenePaused} />
+
+        {/* Calibrated directional readability scrim: crisp left contrast, open right 3D viewport */}
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-white/85 via-white/70 to-white/35 lg:bg-gradient-to-r lg:from-white/86 lg:via-white/62 lg:to-white/5 pointer-events-none"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent pointer-events-none"
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-cyan-600 tabular-nums">
                 <span>
@@ -131,7 +145,7 @@ export function HomePage() {
               </p>
 
               {/* Metadata Summary Line */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 py-4 border-y border-slate-200">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 py-4 border-y border-slate-200/90">
                 <div className="flex items-start gap-2.5">
                   <Calendar className="w-4 h-4 text-sky-600 mt-0.5 shrink-0" strokeWidth={1.75} />
                   <div>
@@ -165,7 +179,7 @@ export function HomePage() {
               <div className="flex flex-wrap items-center gap-3.5">
                 <Link
                   to="/register"
-                  className="group inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-sky-600 hover:bg-sky-700 rounded-lg transition-colors whitespace-nowrap"
+                  className="group inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-sky-600 hover:bg-sky-700 active:scale-[0.98] rounded-lg transition-all duration-200 whitespace-nowrap"
                 >
                   {t('Daftar Sekarang', 'Register Now')}
                   <ArrowRight
@@ -175,7 +189,7 @@ export function HomePage() {
                 </Link>
                 <Link
                   to="/about"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:border-sky-400 hover:text-slate-900 rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-slate-700 bg-white/95 border border-slate-300 hover:border-sky-400 hover:text-slate-900 active:scale-[0.98] rounded-lg transition-all duration-200 whitespace-nowrap"
                 >
                   {t('Jelajahi Acara', 'Explore Event')}
                 </Link>
@@ -191,8 +205,43 @@ export function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <HeroNodeSculpture3D />
+            {/* Right 5 Columns: Unobstructed 3D Viewport Window + Compact Motion Control */}
+            <div className="lg:col-span-5 flex flex-col justify-end lg:min-h-[420px]">
+              <div className="mt-4 lg:mt-auto bg-white/95 border border-slate-200 rounded-xl px-4 py-3 flex items-center justify-between gap-4 shadow-[0_2px_10px_rgba(15,23,42,0.05)]">
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-slate-900 truncate">
+                    {t('Simulasi Infrastruktur Cloud 3D', '3D Cloud Infrastructure Topology')}
+                  </p>
+                  <p className="font-mono text-[11px] text-cyan-700 tabular-nums truncate">
+                    {t(
+                      'Node Hyperscale · Jaringan Optik · Live',
+                      'Hyperscale Nodes · Optical Mesh · Live'
+                    )}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setScenePaused((prev) => !prev)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-sky-50 hover:text-sky-700 border border-slate-200 hover:border-sky-300 rounded-lg transition-colors whitespace-nowrap shrink-0 active:scale-95"
+                  aria-label={
+                    scenePaused
+                      ? t('Putar animasi 3D', 'Play 3D animation')
+                      : t('Jeda animasi 3D', 'Pause 3D animation')
+                  }
+                >
+                  {scenePaused ? (
+                    <>
+                      <Play className="w-3.5 h-3.5 text-sky-600" strokeWidth={1.75} />
+                      <span>{t('Putar', 'Play')}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Pause className="w-3.5 h-3.5 text-sky-600" strokeWidth={1.75} />
+                      <span>{t('Jeda', 'Pause')}</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
           </div>
         </div>
